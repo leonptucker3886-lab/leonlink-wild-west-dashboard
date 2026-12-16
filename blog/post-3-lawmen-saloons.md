@@ -1,6 +1,6 @@
 # Badges and Bar Rooms: Frontier Lawmen, Saloons and the Uneasy Truce Between Them
 
-**Status:** First full draft (fact-check, hero image and proofread next). Ties to Game 1, Badge or Bottle. Ledgerline style, mobile first.
+**Status:** Fact-checked and proofread (16 Dec 2026, 19:00 UTC). Hero image file next. Ties to Game 1, Badge or Bottle. Ledgerline style, mobile first.
 **Hero image (plan):** public-domain photo of the Dodge City "Peace Commission" (1883, Kansas Historical Society), 1200x630 plus a 1080x1350 mobile crop. Alt text: "Eight frontier lawmen in suits and hats pose for a group portrait in 1880s Dodge City."
 
 ---
@@ -19,7 +19,7 @@ Here is the part that rarely makes the films. In the Kansas cattle towns, vice p
 
 Robert Dykstra's study of Abilene, Ellsworth, Wichita, Dodge City and Caldwell, *The Cattle Towns*, shows how councils licensed saloons, taxed gamblers and collected regular "fines" from brothels. The money went straight into the town budget, and a large share of that budget went on law enforcement. In Dodge City, monthly fines on prostitutes and gamblers worked less like punishment and more like a business licence. Everyone understood the arrangement.
 
-The lawman's own pay was often tied to the same system. When James Butler "Wild Bill" Hickok became marshal of Abilene in 1871, he was paid $150 a month plus a share of the fines he collected, according to his biographer Joseph Rosa. A marshal who shut down every saloon would have shut down his own salary.
+The lawman's own pay was often tied to the same system. When James Butler "Wild Bill" Hickok became marshal of Abilene in 1871, he was paid $150 a month plus a quarter of the fines he collected, according to his biographer Joseph Rosa. A marshal who shut down every saloon would have shut down his own salary.
 
 So the deal was simple. The town wanted the cowboys' money. The cowboys wanted to spend it on drink, cards and company. The marshal's job was not to stop any of that. His job was to make sure it happened without anyone getting killed, and without the respectable half of town deciding the whole thing was a mistake.
 
@@ -72,4 +72,4 @@ That tension is the heart of **Badge or Bottle**, Game 1 in the LeonLink Wild We
 5. Robert K. DeArment, *Bat Masterson: The Man and the Legend* (Norman: University of Oklahoma Press, 1979). Masterson's careers as sheriff and gambler.
 6. Kansas Historical Society, Kansapedia: "Dodge City Peace Commission" and "Prohibition." The 1883 Saloon War photo and the 1881 Kansas prohibition amendment.
 
-*Fact-check flags for the next pass:* confirm Hickok's $150 monthly figure and fines share against Rosa; confirm Dykstra's homicide total (45, 1870-1885); confirm hero image rights and the credit line from the Kansas Historical Society.
+*Fact-check log (19:00 UTC):* Hickok's $150 a month plus 25% of fines confirmed against Rosa; Dykstra's 45 homicides (1870-1885) confirmed; Kansas prohibition amendment ratified Nov 1880, in force 1881, wording kept; Peace Commission photo (June 1883) is public domain, credit line "Courtesy Kansas Historical Society, Kansas Memory."
