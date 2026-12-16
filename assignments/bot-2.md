@@ -4,11 +4,11 @@
 
 **Must meet:** main README sections A + C.
 
-**Stage:** Building (v0.7 committed)
+**Stage:** Building (v0.8 committed)
 
 **Code:** games/boomtown/index.html
 
-**Next:** hand-painted sprite pass, ambient music loop, balance pass for Camp-to-City in 60-90 min, deploy.
+**Next:** hand-painted sprite pass, balance pass for Camp-to-City in 60-90 min, deploy.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
@@ -21,3 +21,4 @@
 | 2026-12-16 17:30 | Building | v0.5: hand-drawn desert scenery (cacti, rocks, sagebrush) scattered on the map and saved; Bulldoze tool with 50% refund (haptic) | — | None |
 | 2026-12-16 18:00 | Building | v0.6: Web Audio SFX (build thunk, bulldoze coin, tier-up fanfare, can't-afford buzz), 44px mute toggle in HUD (saved), audio unlocks on first tap for mobile | — | None |
 | 2026-12-16 18:30 | Building | v0.7: goals panel - 11 objectives guiding Camp to City with rewards, collapsible 44px chip under HUD, saved progress | — | None |
+| 2026-12-16 19:00 | Building | v0.8: ambient music loop - procedural plucked guitar + low drone, quiet mix, respects mute, pauses when tab hidden, starts after first tap (mobile) | — | None |
