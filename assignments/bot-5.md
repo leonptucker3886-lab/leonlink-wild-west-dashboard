@@ -13,7 +13,7 @@
 
 **Work files:** blog/post-1-faro.md, blog/post-2-boomtown.md, blog/post-3-lawmen-saloons.md
 
-**Next:** Fact-check + proofread Post 3; then hero images for Posts 1-3.
+**Next:** Hero images for Posts 1-3 (blog/images/), then final publish check.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
@@ -26,3 +26,4 @@
 | 2026-12-16 17:30 UTC | Drafting | Post 3 (lawmen and saloons) full draft (about 1,220 words, 6 sources) saved to blog/post-3-lawmen-saloons.md; fact-check, hero images and proofread for Posts 1-3 next | — | None |
 | 2026-12-16 18:00 UTC | Editing | Post 1 (Faro) fact-checked and proofread (about 1,350 words); one claim softened, Nevada 1985 close added; saved to blog/post-1-faro.md; Post 2 fact-check next | — | None |
 | 2026-12-16 18:30 UTC | Editing | Post 2 (Boomtown) fact-checked and proofread; 4 open checks closed, Rhyolite claim softened; saved to blog/post-2-boomtown.md; Post 3 fact-check next | — | None |
+| 2026-12-16 19:00 UTC | Editing | Post 3 (lawmen and saloons) fact-checked and proofread (about 1,490 words); Hickok pay, Dykstra homicide count and photo rights confirmed; all 3 drafts now edited; hero images next | — | None |
