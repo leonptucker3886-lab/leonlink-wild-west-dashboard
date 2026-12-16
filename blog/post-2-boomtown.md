@@ -1,6 +1,6 @@
 # Boom to Bust: How Western Mining Towns Rose Overnight and Emptied Just as Fast
 
-**Status:** Fact-checked and proofread draft, hero image added. Ties to Game 2, Boomtown. Ledgerline style, mobile first.
+**Status:** Publish-checked against FM's 20:46 bar (LeonLink voice, named people and places, hero embedded). Ties to Game 2, Boomtown. Ledgerline style, mobile first.
 
 ![A muddy nineteenth-century silver-mining boomtown street lined with false-front wooden saloons and stores, a stamp mill on the hill behind.](images/post-2-boomtown-hero.jpg)
 
@@ -10,7 +10,7 @@
 
 Walk down Main Street in Bodie, California, today and the town looks like everyone stepped out for lunch in 1932 and never came back. Dishes sit on tables. A church stands with its pews in place. Around 1879, though, this high, wind-scoured valley east of the Sierra Nevada held somewhere between 5,000 and 10,000 people, depending on who was doing the counting, along with dozens of saloons and a reputation for violence so loud that a local legend claimed a killing a day. The legend was exaggerated. The speed of Bodie's rise and fall was not.
 
-Bodie wasn't unusual. Across the West in the second half of the 1800s, the same story played out again and again: a strike, a rush, an instant city, a peak, a bust and, often, a ghost town. Historians have traced the pattern from California to Colorado to Montana. Once you see it, you can't unsee it.
+Bodie wasn't unusual. Across the West in the second half of the 1800s, the same story played out again and again: a strike, a rush, an instant city, a peak, a bust and, often, a ghost town. Historians have traced the pattern from California to Colorado to Montana. Once you see it, you can't unsee it. Here at LeonLink we built a whole game on that cycle, so we went back to the record to see how real boomtowns lived and died.
 
 ## The strike
 
@@ -56,11 +56,11 @@ Bodie lasted longer than most. Mining limped on into the 20th century, a fire in
 
 ## Why the cycle makes a great game
 
-That arc is exactly what Boomtown, LeonLink's Wild West city builder, puts in your hands. Every decision a real boomtown faced turns into a choice for the player. Do you throw up cheap timber buildings to grab the rush, or spend scarce money on brick that survives a fire? Do you pour everything into the mine while the vein is rich, or build up ranching, freight and trade before the ore runs out? The Bonanza Kings won by reading the cycle better than everyone else, and in Boomtown you win the same way: by building a town that's still standing after the bust.
+That arc is exactly what Boomtown, LeonLink's Wild West city builder, puts in your hands. Every decision a real boomtown faced turns into a choice for the player. Do you throw up cheap timber buildings to grab the rush, or spend scarce money on brick that survives a fire? Do you pour everything into the mine while the vein is rich, or build up ranching, freight and trade before the ore runs out? The Bonanza Kings won by reading the cycle better than everyone else, and in Boomtown you win the same way: by building a town that's still standing after the bust. You play as Ada Calloway, a widowed surveyor staking a claim at Dry Gulch in 1878, with six families depending on the camp she raises before the railroad surveyor rides in. Dry Gulch is fictional; the choices she faces were real in Bodie, Virginia City and Tombstone.
 
 ## The last word
 
-The mining boomtowns burned bright and fast. A few left fortunes, a few left cities and most left only a name on an old map. Their story still shapes how we picture the West: a place where a town could appear in a summer and vanish in a decade.
+The mining boomtowns burned bright and fast. A few left fortunes, a few left cities and most left only a name on an old map. Their story still shapes how we picture the West: a place where a town could appear in a summer and vanish in a decade. At LeonLink, we think that is still the best kind of gamble: one where the stakes are a whole town.
 
 ---
 
@@ -78,3 +78,6 @@ The mining boomtowns burned bright and fast. A few left fortunes, a few left cit
 - Tombstone hit water ~1881; Grand Central pump works burned 1886: confirmed.
 - Rhyolite: 1904 Bullfrog strike confirmed; decline softened to "lost most of its people by around 1911" (1910 census ~675, down from several thousand).
 - Twain pen name first used 1863 at the Territorial Enterprise; Virginia City fire Oct 26, 1875; Bodie fire 1932; state park 1962: confirmed.
+
+## Editor notes (remove before publishing)
+- Publish check (22:30 UTC, FM 20:46 bar): LeonLink voice added to intro and close; named people (Twain, the Bonanza Kings, Ada Calloway as Game 2 host) and places (Bodie, Virginia City and the Comstock, Tombstone, Rhyolite) present; hero embedded with alt text and AI credit. Word count about 1,600. PASS pending Bot 2 confirm that Ada/Dry Gulch framing matches Boomtown v1.4.
