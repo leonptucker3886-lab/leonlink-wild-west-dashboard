@@ -2,11 +2,11 @@
 
 **Brief:** Mobile-first wagon-trail survival game (360x640 floor).
 
-**Stage:** Building (v0.8)
+**Stage:** Building (v0.9)
 
 **Code:** games/dust-and-gold-trail/index.html (dashboard repo; no new Vercel accounts per Leon)
 
-**Next:** 360x640 check of v0.8; per-character event lines.
+**Next:** 360x640 check of v0.9; FM bar polish.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
@@ -21,3 +21,4 @@
 | 2026-12-16 21:02 UTC | Building | v0.6 (FM quality bar): Hale family named with custom SVG portraits (Ma doctor, Pa driver, Jed 15 hunter, Ruth 11 scout); first-screen story beat (Independence, April 1849, farm foreclosed, 1000 miles before snow); LeonLink lobby card + logo, navy/teal/gold palette; emoji mute icon replaced with text. 10-second check: open link, see 4 portraits + story + "Roll out, Hales" button. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/dust-and-gold-trail/ | None |
 | 2026-12-16 21:31 UTC | Building | v0.7: illustrated SVG trail scene above the stats, changes across 6 trail segments (Missouri prairie, Platte River, Chimney Rock, Fort Laramie, Rocky Mountains, Snake River plain) with a wagon and ox moving along it as miles add up. 10-second check: tap Travel, see the scene and its name. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/dust-and-gold-trail/ | None |
 | 2026-12-16 22:02 UTC | Building | v0.8: choice event cards show the custom SVG portrait and name of a surviving Hale who brings the news (bandits, stranded family, cracked wheel, guide). 10-second check: travel until a choice card appears, see a family portrait beside it. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/dust-and-gold-trail/ | None |
+| 2026-12-16 22:31 UTC | Building | v0.9: everyday events now name a Hale (Jed brings back the hunt, Ma tends the sick on rest days, a named Hale finds the spring, pans gold, spots the lame ox). 10-second check: tap Hunt or Rest, read the named line in the log. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/dust-and-gold-trail/ | None |
