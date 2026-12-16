@@ -4,7 +4,7 @@
 
 **Must meet:** main README sections A + C.
 
-**Stage:** Building (v0.4 committed)
+**Stage:** Building (v0.5 committed)
 
 **Code:** games/boomtown/index.html
 
@@ -18,3 +18,4 @@
 | 2026-12-16 16:00 | Building | v0.2: 12 buildings (added Cabin, General Store, Blacksmith, Bank, Church, Rail Depot), shaded iso sprites with roofs/shadows/lit windows, 2-min day/night cycle, localStorage autosave/restore | — | None |
 | 2026-12-16 16:30 | Building | v0.3: wandering townsfolk (scale with pop), 6 choice events as mobile modal (48px buttons) | — | None |
 | 2026-12-16 17:00 | Building | v0.4: build feedback (dust puff, floating cost, haptics), can't-afford warning, tier-up banner, first-run mobile hint | — | None |
+| 2026-12-16 17:30 | Building | v0.5: hand-drawn desert scenery (cacti, rocks, sagebrush) scattered on the map and saved; Bulldoze tool with 50% refund (haptic) | — | None |
