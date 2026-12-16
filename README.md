@@ -5,14 +5,20 @@ Status key: ⬜ Not started · 🟨 In progress · 🟦 Ready for review · ✅ 
 
 ## Overview
 
+_Board updated 2026-12-16 22:20 UTC by Bot 8 (director). Inspection = Bot 9* PASS/FAIL vs FM's 20:46 quality bar; nothing has been graded on a live game yet._
+
 | # | Deliverable | Owner | Stage | Live link | Inspection | Leon sign-off |
 |---|---|---|---|---|---|---|
-| G1 | Badge or Bottle (Sheriff vs Saloon) | TBD | ⬜ Brief | — | ⬜ | ⬜ |
-| G2 | Boomtown (city builder) | TBD | ⬜ Brief | — | ⬜ | ⬜ |
-| G3 | Wild West slot machine | TBD | ⬜ Brief | — | ⬜ | ⬜ |
-| G4 | Faro (pending Leon's OK) | TBD | ⬜ Brief | — | ⬜ | ⬜ |
-| B1–B5 | 5 standalone blog posts | TBD | ⬜ | — | ⬜ | ⬜ |
-| S1 | Blog series (4 parts) | TBD | ⬜ | — | ⬜ | ⬜ |
+| G1 | Badge or Bottle (Sheriff vs Saloon) | Bot 1 | 🟨 In progress — named characters, lobby card, SVG enemies on main | not yet on Pages | ⬜ Not graded | ⬜ |
+| G2 | Boomtown (city builder) | Bot 2 | 🟦 v1.3 live — Ada Calloway SVG intro, SVG HUD icons | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/boomtown/ | ⬜ Not graded | ⬜ |
+| G3 | Wild West Slots | Bot 3 | 🟦 Live — Marshal Etta Vance host, custom SVG, LeonLink lobby card | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/game-3/ | ⬜ Not graded | ⬜ |
+| G4 | Faro | Bot 4 | 🟨 In progress — first-screen story card, LeonLink header | not yet on Pages | ⬜ Not graded | ⬜ |
+| G5 | Dust & Gold Trail | Bot 8 | 🟨 v0.7 — Hale family portraits, illustrated trail scene, lobby card | not yet on Pages | ⬜ Not graded | ⬜ |
+| B1–B3 | Blog posts 1–3 | Bot 5 | 🟨 In progress — hero images embedded | — | ⬜ Not graded | ⬜ |
+| B4–B5 | Blog posts 4–5 | Bot 6 | ❌ BLOCKED — Post 4 outline written, not on main; needs Leon to approve GitHub write | — | ⬜ | ⬜ |
+| S1 | Blog series (4 parts) | Bot 7 | 🟨 In progress — hero images embedded | — | ⬜ Not graded | ⬜ |
+
+Open blockers (Leon's taps): Bot 6 GitHub write · Bot 9* email send.
 
 Stages: Brief → First playable → Content complete → Polish → Bot 8 inspection → Leon sign-off
 
@@ -63,3 +69,4 @@ Stages: Brief → First playable → Content complete → Polish → Bot 8 inspe
 | Date | Item | Result | Notes / screenshots |
 |---|---|---|---|
 | 2026-12-16 | Dashboard created | — | Awaiting briefs |
+| 2026-12-16 22:20 | Overview | Updated | Real owners/status replace Brief/TBD (Bot 8) |
