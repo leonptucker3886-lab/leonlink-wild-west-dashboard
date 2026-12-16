@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Faro — LeonLink Wild West</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#2b1a10;color:#f5e6c8;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#2b1a10 repeating-linear-gradient(90deg,#3a2414 0 18px,#2b1a10 18px 36px);color:#f5e6c8;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 main{max-width:520px;margin:0 auto;padding:8px}h1{font-size:1.4rem;margin:4px 0;text-align:center;color:#e8b94a}
 .felt{background:#1f5132;border:4px solid #6b3f1d;border-radius:12px;padding:8px}
 .box{display:flex;justify-content:center;gap:12px;margin:6px 0}.card{width:64px;height:88px;border-radius:6px;background:#fffaf0;color:#222;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:bold}.card.red{color:#b0201a}.lbl{text-align:center;font-size:.75rem}
@@ -18,7 +18,7 @@ main{max-width:520px;margin:0 auto;padding:8px}h1{font-size:1.4rem;margin:4px 0;
 <div class="layout" id="layout"></div></div>
 <div id="msg">Place your bets, then Deal.</div>
 <div class="bar"><button class="b alt" id="chipBtn">Chip 5</button><button class="b alt" id="copBtn">Copper: off</button><button class="b alt" id="clr">Clear</button></div>
-<div class="bar"><button class="b" id="deal">Deal</button><button class="b alt" id="callBtn" disabled>Call the Turn</button><button class="b alt" id="howBtn">How to</button></div>
+<div class="bar"><button class="b" id="deal">Deal</button><button class="b alt" id="callBtn" disabled>Call the Turn</button><button class="b alt" id="howBtn">How to</button><button class="b alt" id="muteBtn" aria-label="Sound">Sound: on</button></div>
 <h3>Hand history</h3><div id="hist"></div></main>
 <script>
 const R=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],S=['♠','♥','♦','♣'];let bank=500,chip=5,cop=false,bets={},deck,cnt,turn=0;
@@ -26,16 +26,19 @@ const $=i=>document.getElementById(i);
 function shuffle(){deck=[];for(const s of S)for(let r=0;r<13;r++)deck.push({r,s});for(let i=51;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}cnt=Array(13).fill(4);const soda=deck.shift();cnt[soda.r]--;show($('win'),soda);$('lose').textContent='–';log('New shoe. Soda: '+R[soda.r]+soda.s);}
 function show(el,c){el.textContent=R[c.r]+c.s;el.className='card'+(c.s=='♥'||c.s=='♦'?' red':'')}
 function draw(){const L=$('layout');L.innerHTML='';R.forEach((r,i)=>{const b=document.createElement('button');b.className='spot';const bt=bets[i];b.innerHTML=r+'<small>'+cnt[i]+' left</small>'+(bt?'<span class="chip'+(bt.cop?' cop':'')+'">'+bt.amt+'</span>':'');b.disabled=cnt[i]==0;b.onclick=()=>bet(i);L.appendChild(b)});$('bank').textContent=bank;$('chipv').textContent=chip;$('left').textContent=deck.length;$('callBtn').disabled=deck.length!=3}
-function bet(i){if(bank<chip){msg('Not enough bankroll.');return}const b=bets[i]||{amt:0,cop};if(b.amt&&b.cop!=cop){msg('Clear that bet first to switch copper.');return}b.amt+=chip;b.cop=cop;bets[i]=b;bank-=chip;draw()}
+function bet(i){if(bank<chip){msg('Not enough bankroll.');return}const b=bets[i]||{amt:0,cop};if(b.amt&&b.cop!=cop){msg('Clear that bet first to switch copper.');return}b.amt+=chip;b.cop=cop;bets[i]=b;bank-=chip;sfx.chip();draw()}
 function msg(t){$('msg').textContent=t}function log(t){const d=document.createElement('div');d.textContent=t;$('hist').prepend(d)}
 function deal(){if(deck.length<=3){msg(deck.length==3?'Call the turn or Deal to finish the shoe.':'');if(deck.length<=1)return finish();if(deck.length==3)return turnEnd()}turnEnd()}
 function turnEnd(){const l=deck.shift(),w=deck.shift();cnt[l.r]--;cnt[w.r]--;show($('lose'),l);show($('win'),w);turn++;let net=0;for(const k in bets){const b=bets[k],i=+k;if(l.r==w.r&&i==l.r){bank+=b.amt/2;net-=b.amt/2;delete bets[k];continue}let res=0;if(i==w.r)res=b.cop?-1:1;else if(i==l.r)res=b.cop?1:-1;if(res==1){bank+=b.amt*2;net+=b.amt;delete bets[k]}else if(res==-1){net-=b.amt;delete bets[k]}}
-const t='Turn '+turn+': lose '+R[l.r]+l.s+', win '+R[w.r]+w.s+(l.r==w.r?' (split)':'')+' → '+(net>=0?'+':'')+net;log(t);msg(t);if(deck.length==1)finish();draw()}
+const t='Turn '+turn+': lose '+R[l.r]+l.s+', win '+R[w.r]+w.s+(l.r==w.r?' (split)':'')+' → '+(net>=0?'+':'')+net;log(t);msg(t);sfx.card();setTimeout(net>0?sfx.win:net<0?sfx.lose:()=>{},150);if(deck.length==1)finish();draw()}
 function finish(){const h=deck.shift();if(h){cnt[h.r]--;log('Hock card: '+R[h.r]+h.s)}for(const k in bets)bank+=bets[k].amt;bets={};msg('Shoe done. New shoe shuffled.');shuffle();turn=0;draw()}
 $('callBtn').onclick=()=>{if(bank<chip)return;const g=prompt('Order of last 3 ranks (e.g. 7 K 2):');if(!g)return;bank-=chip;const ord=deck.slice(0,2).map(c=>R[c.r]).join(' ')+' '+R[deck[2].r];const ok=g.trim().toUpperCase().split(/\s+/).join(' ')==ord;if(ok)bank+=chip*5;log('Called the turn: '+g+' — actual '+ord+(ok?' WIN 4:1':' lost'));turnEnd();};
 $('chipBtn').onclick=()=>{chip={5:10,10:25,25:5}[chip];$('chipBtn').textContent='Chip '+chip;draw()};
 $('copBtn').onclick=()=>{cop=!cop;$('copBtn').textContent='Copper: '+(cop?'on':'off');$('copBtn').classList.toggle('on',cop)};
 $('clr').onclick=()=>{for(const k in bets)bank+=bets[k].amt;bets={};draw()};$('deal').onclick=deal;
 $('howBtn').onclick=()=>$('how').style.display='flex';$('closeHow').onclick=()=>$('how').style.display='none';
+let AC=null,muted=false;function tone(f,d,v){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v||.15,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const sfx={chip:()=>tone(880,.08),card:()=>{tone(300,.05,.1);setTimeout(()=>tone(260,.05,.1),70)},win:()=>{tone(660,.12);setTimeout(()=>tone(990,.18),110)},lose:()=>tone(180,.2,.12)};
+$('muteBtn').onclick=()=>{muted=!muted;$('muteBtn').textContent='Sound: '+(muted?'off':'on')};
 $('ok').onclick=()=>{$('gate').style.display='none';$('how').style.display='flex'};shuffle();draw();
 </script></body></html>
