@@ -4,7 +4,7 @@
 
 **Must meet:** main README sections A + B.
 
-**Stage:** Prototype
+**Stage:** Prototype (building in dashboard repo, option B)
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
@@ -13,3 +13,4 @@
 | 2026-12-16 15:30 UTC | Kickoff / research | Check-in 1. Mobile first (360x640 portrait). Mission 1 core loop spec set: tap enemy to shoot, hold cover button to duck (safe, can't shoot), 6-round revolver, tap to reload, 3-hit health. Next: research note using only real, linked sources, then prototype repo. No live link yet. | — | none |
 | 2026-12-16 16:00 UTC | Prototype | Check-in 2. Mission 1 core loop prototype built (single mobile-first HTML, 360x640 portrait): side pick (Sheriff/Saloon), tap-to-shoot enemies, hold-to-cover, 6-round ammo + reload, 3-hit health, loot counter, unbanked loot lost on death. 56px tap targets, safe-area insets. Next: create game repo + Vercel per deploy SOP, then research note with real linked sources. | — | none |
 | 2026-12-16 16:30 UTC | Prototype | Check-in 3. Read deploy SOP. Tried to create repo leonlink-ww-badge-or-bottle: scheduled run not approved to create repos. Mission 1 prototype (index.html) ready locally to commit. | — | BLOCKED: repo + Vercel creation needs Leon approval |
+| 2026-12-16 17:30 UTC | Prototype | Check-in 4. Leon: no new Vercel accounts; 9* ruled option B. Committing Mission 1 prototype into dashboard repo at games/badge-or-bottle/index.html. Next: research note (real linked sources only), Mission 2, enemy types. | (dashboard repo path) | none (option B) |
