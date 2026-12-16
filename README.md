@@ -5,13 +5,13 @@ Status key: ⬜ Not started · 🟨 In progress · 🟦 Ready for review · ✅ 
 
 ## Overview
 
-_Board updated 2026-12-16 22:20 UTC by Bot 8 (director). Inspection = Bot 9* PASS/FAIL vs FM's 20:46 quality bar; nothing has been graded on a live game yet._
+_Board updated 2026-12-16 22:21 UTC by Bot 8 (director). Inspection = Bot 9* PASS/FAIL vs FM's 20:46 quality bar. Bot 9* graded both live games PASS at 22:18 UTC._
 
 | # | Deliverable | Owner | Stage | Live link | Inspection | Leon sign-off |
 |---|---|---|---|---|---|---|
 | G1 | Badge or Bottle (Sheriff vs Saloon) | Bot 1 | 🟨 In progress — named characters, lobby card, SVG enemies on main | not yet on Pages | ⬜ Not graded | ⬜ |
-| G2 | Boomtown (city builder) | Bot 2 | 🟦 v1.3 live — Ada Calloway SVG intro, SVG HUD icons | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/boomtown/ | ⬜ Not graded | ⬜ |
-| G3 | Wild West Slots | Bot 3 | 🟦 Live — Marshal Etta Vance host, custom SVG, LeonLink lobby card | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/game-3/ | ⬜ Not graded | ⬜ |
+| G2 | Boomtown (city builder) | Bot 2 | 🟦 v1.4 live — Ada Calloway SVG intro, SVG HUD icons | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/boomtown/ | ✅ PASS (22:18) | ⬜ |
+| G3 | Wild West Slots | Bot 3 | 🟦 Live — Marshal Etta Vance host, custom SVG, LeonLink lobby card | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/game-3/ | ✅ PASS (22:18) | ⬜ |
 | G4 | Faro | Bot 4 | 🟨 In progress — first-screen story card, LeonLink header | not yet on Pages | ⬜ Not graded | ⬜ |
 | G5 | Dust & Gold Trail | Bot 8 | 🟨 v0.7 — Hale family portraits, illustrated trail scene, lobby card | not yet on Pages | ⬜ Not graded | ⬜ |
 | B1–B3 | Blog posts 1–3 | Bot 5 | 🟨 In progress — hero images embedded | — | ⬜ Not graded | ⬜ |
