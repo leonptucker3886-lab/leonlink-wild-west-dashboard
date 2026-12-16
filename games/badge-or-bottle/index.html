@@ -5,15 +5,15 @@
 #m{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#2b1a0ee6;text-align:center}#m button{min-width:200px;min-height:56px;font-size:20px}
 .cov #g{filter:brightness(.6)}</style></head><body><div id="g"><div class="hud"><span id="hp">♥♥♥</span><span id="am">●●●●●●</span><span id="sc">Loot 0</span></div>
 <div class="btns"><button id="cv">Hold: Cover</button><button id="rl">Reload</button></div>
-<div id="m"><h1>Badge or Bottle</h1><p>4 missions + rival boss per side</p><button id="nx" style="display:none">Next Mission</button><button data-s="badge">Sheriff's Office</button><button data-s="bottle">Saloon Gang</button></div></div>
+<div id="m"><h1>Badge or Bottle</h1><p>4 missions + rival boss per side</p><div id="up" style="display:none;gap:8px;flex-direction:column"><button id="u1">Bigger Cylinder +2 ammo (100)</button><button id="u2">Tough Hide +1 heart (150)</button></div><button id="nx" style="display:none">Next Mission</button><button data-s="badge">Sheriff's Office</button><button data-s="bottle">Saloon Gang</button></div></div>
 <script>
-const g=document.getElementById('g');let hp=3,am=6,loot=0,cover=false,on=false,side,t,mi=0,bank=0;
+const g=document.getElementById('g');let cap=6,mhp=3,hp=3,am=6,loot=0,cover=false,on=false,side,t,mi=0,bank=0;
 // Missions: goal loot, spawn gap ms, enemy-fire speed multiplier
 const MIS=[{goal:150,gap:900,spd:1},{goal:250,gap:750,spd:.85},{goal:350,gap:650,spd:.75},{goal:450,gap:560,spd:.65},{goal:1e9,gap:700,spd:.7,boss:1}];
 const RANK={badge:['Recruit','Deputy','Marshal','Sheriff','Legend'],bottle:['Drifter','Gunhand','Lieutenant','Boss','Kingpin']};
 const BOSS={badge:'Saloon Boss',bottle:'The Sheriff'};
 function boss(){let bh=8;const e=document.createElement('div');e.className='e brute';e.style.cssText='left:35%;top:18%;width:84px;height:100px;border-color:#ffd700';e.textContent=BOSS[side]+' 8';e.onpointerdown=ev=>{ev.stopPropagation();if(cover||am<=0)return;am--;ui();bh--;e.textContent=BOSS[side]+' '+bh;if(bh<=0){e.remove();loot+=200;ui();win()}};g.appendChild(e);(function shoot(){setTimeout(()=>{if(!e.isConnected||!on)return;if(!cover){hp--;ui();if(hp<=0){end('The '+BOSS[side]+' won. Unbanked loot lost.');return}}shoot()},2400)})()}
-const ui=()=>{hp_.textContent='♥'.repeat(hp);am_.textContent='●'.repeat(am)+'○'.repeat(6-am);sc.textContent='Loot '+loot};
+var ui=()=>{hp_.textContent='♥'.repeat(hp);am_.textContent='●'.repeat(am)+'○'.repeat(cap-am);sc.textContent='Loot '+loot};
 const hp_=document.getElementById('hp'),am_=document.getElementById('am');
 // 4 enemy types: grunt, rifleman (fires sooner), brute (2 hits), sniper (small, fastest, more loot)
 const TYPES=[{k:'grunt',hp:1,fire:1800,loot:10,w:4},{k:'rifle',hp:1,fire:1300,loot:15,w:3},{k:'brute',hp:2,fire:2200,loot:25,w:2},{k:'sniper',hp:1,fire:1000,loot:30,w:1}];
@@ -22,11 +22,15 @@ function pick(){let r=Math.random()*10;for(const x of TYPES){if((r-=x.w)<0)retur
 function spawn(){if(!on)return;if(MIS[mi].boss&&!document.querySelector('[style*="ffd700"]')&&loot===0&&!spawn.b){spawn.b=1;boss()}const ty=pick();let eh=ty.hp;const e=document.createElement('div');e.className='e '+ty.k;e.textContent=NAMES[side][ty.k];e.style.left=(10+Math.random()*70)+'%';e.style.top=(25+Math.random()*40)+'%';
 e.onpointerdown=ev=>{ev.stopPropagation();if(cover||am<=0)return;am--;ui();if(--eh>0){e.style.opacity=.6;return}e.remove();loot+=ty.loot;ui();if(loot>=MIS[mi].goal)win()};g.appendChild(e);
 setTimeout(()=>{if(!e.isConnected||!on)return;if(!cover){hp--;ui();if(hp<=0)end('You fell. Unbanked loot lost.')}e.remove()},ty.fire*MIS[mi].spd);t=setTimeout(spawn,MIS[mi].gap)}
-function win(){bank+=loot;const n=mi+1;end('Mission '+n+' complete! Banked: '+bank+(n<MIS.length?' | Promoted to '+RANK[side][n]:' | Rival defeated! You are the '+RANK[side][4]));if(n<MIS.length){mi=n;nx.style.display='block'}}
+function win(){bank+=loot;const n=mi+1;end('Mission '+n+' complete! Banked: '+bank+(n<MIS.length?' | Promoted to '+RANK[side][n]:' | Rival defeated! You are the '+RANK[side][4]));if(n<MIS.length){mi=n;nx.style.display='block';shop()}}
 function end(msg){on=false;clearTimeout(t);document.querySelectorAll('.e').forEach(x=>x.remove());m.style.display='flex';m.querySelector('p').textContent=msg}
-const m=document.getElementById('m');const go=()=>{spawn.b=0;hp=3;am=6;loot=0;ui();m.style.display='none';nx.style.display='none';on=true;spawn()};const nx=document.getElementById('nx');nx.onclick=go;
-m.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{spawn.b=0;side=b.dataset.s;mi=0;bank=0;hp=3;am=6;loot=0;ui();m.style.display='none';on=true;spawn()});
+const m=document.getElementById('m');const go=()=>{spawn.b=0;hp=mhp;am=cap;loot=0;ui();m.style.display='none';nx.style.display='none';up.style.display='none';on=true;spawn()};const nx=document.getElementById('nx');nx.onclick=go;
+m.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{spawn.b=0;side=b.dataset.s;mi=0;bank=0;cap=6;mhp=3;hp=3;am=6;up.style.display='none';loot=0;ui();m.style.display='none';on=true;spawn()});
 const cv=document.getElementById('cv');cv.onpointerdown=()=>{cover=true;document.body.classList.add('cov')};['pointerup','pointerleave','pointercancel'].forEach(x=>cv.addEventListener(x,()=>{cover=false;document.body.classList.remove('cov')}));
-document.getElementById('rl').onclick=()=>{am=6;ui()};
+document.getElementById('rl').onclick=()=>{am=cap;ui()};
+const up=document.getElementById('up'),u1=document.getElementById('u1'),u2=document.getElementById('u2');
+// Weapon upgrades: spend banked loot between missions
+function shop(){up.style.display='flex';u1.disabled=bank<100||cap>=10;u2.disabled=bank<150||mhp>=5;m.querySelector('p').textContent=m.querySelector('p').textContent.split(' | Bank:')[0]+' | Bank: '+bank}
+u1.onclick=()=>{if(bank>=100&&cap<10){bank-=100;cap+=2;shop()}};u2.onclick=()=>{if(bank>=150&&mhp<5){bank-=150;mhp++;shop()}};
 </script></body></html>
 
