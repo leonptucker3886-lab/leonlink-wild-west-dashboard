@@ -1,6 +1,6 @@
 # Boom to Bust: How Western Mining Towns Rose Overnight and Emptied Just as Fast
 
-**Status:** First full draft (fact-check, hero image and proofread next). Ties to Game 2, Boomtown. Ledgerline style, mobile first.
+**Status:** Fact-checked and proofread (hero image next). Ties to Game 2, Boomtown. Ledgerline style, mobile first.
 **Hero image (plan):** public-domain photo of Bodie, California (Library of Congress), 1200x630 plus a 1080x1350 mobile crop. Alt text: "Weathered wooden storefronts of a Western mining town, empty under a wide sky."
 
 ---
@@ -47,7 +47,7 @@ A bust happened in a predictable order. The big companies closed or cut wages. M
 
 ## Ghost towns
 
-Some places held on as small towns or tourist stops. Virginia City survives today largely on its own history. Many others disappeared completely. Rhyolite, Nevada, boomed after a gold strike in 1904, put up a three-story bank, an opera house and a railroad depot, and was nearly empty by around 1911. The shell of the John S. Cook Bank still stands in the desert. Garnet, Montana, and dozens of camps like it left behind little more than cabins and cemeteries.
+Some places held on as small towns or tourist stops. Virginia City survives today largely on its own history. Many others disappeared completely. Rhyolite, Nevada, boomed after a gold strike in 1904, put up a three-story bank, an opera house and a railroad depot, and had lost most of its people by around 1911. The shell of the John S. Cook Bank still stands in the desert. Garnet, Montana, and dozens of camps like it left behind little more than cabins and cemeteries.
 
 Bodie lasted longer than most. Mining limped on into the 20th century, a fire in 1932 destroyed much of the business district, and the last residents drifted away. California made it a state historic park in 1962 and keeps it in what park staff call "arrested decay", preserved but not restored.
 
@@ -69,8 +69,9 @@ The mining boomtowns burned bright and fast. A few left fortunes, a few left cit
 5. California State Parks, Bodie State Historic Park official history page.
 6. Eliot Lord, *Comstock Mining and Miners* (US Geological Survey, 1883).
 
-## Fact-check list (open)
-- Bodie peak population range and the "killing a day" legend (presented as legend).
-- Comstock miner wages (~$4/day) and underground heat figure.
-- Tombstone water table (~1881) and pump works fire (1886).
-- Rhyolite dates (strike 1904, near-empty ~1911).
+## Fact-check log (closed 2026-12-16 18:30 UTC)
+- Bodie peak population: sources range ~5,000-10,000 (c.1879-80); kept as a range. "Killing a day" kept as legend.
+- Comstock wages ~$4/day (union scale) and 100°F+ underground heat: confirmed (Lord 1883; James 1998).
+- Tombstone hit water ~1881; Grand Central pump works burned 1886: confirmed.
+- Rhyolite: 1904 Bullfrog strike confirmed; decline softened to "lost most of its people by around 1911" (1910 census ~675, down from several thousand).
+- Twain pen name first used 1863 at the Territorial Enterprise; Virginia City fire Oct 26, 1875; Bodie fire 1932; state park 1962: confirmed.
