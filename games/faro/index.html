@@ -25,11 +25,11 @@ main{max-width:520px;margin:0 auto;padding:8px}h1{font-size:1.4rem;margin:4px 0;
 <div class="bar"><button class="b" id="deal">Deal</button><button class="b alt" id="callBtn" disabled>Call the Turn</button><button class="b alt" id="howBtn">How to</button><button class="b alt" id="muteBtn" aria-label="Sound">Sound: on</button></div>
 <h3>Hand history</h3><div id="hist"></div></main>
 <script>
-const R=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],S=['♠','♥','♦','♣'];let bank=500,chip=5,cop=false,bets={},deck,cnt,turn=0;
+const R=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],S=['♠','♥','♦','♣'];let bank=(+localStorage.getItem('faroBank'))||500,chip=5,cop=false,bets={},deck,cnt,turn=0;
 const $=i=>document.getElementById(i);
 function shuffle(){deck=[];for(const s of S)for(let r=0;r<13;r++)deck.push({r,s});for(let i=51;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}cnt=Array(13).fill(4);const soda=deck.shift();cnt[soda.r]--;show($('win'),soda);$('lose').textContent='–';log('New shoe. Soda: '+R[soda.r]+soda.s);}
 function show(el,c){el.textContent=R[c.r]+c.s;el.className='card'+(c.s=='♥'||c.s=='♦'?' red':'')}
-function draw(){const L=$('layout');L.innerHTML='';R.forEach((r,i)=>{const b=document.createElement('button');b.className='spot';const bt=bets[i];b.innerHTML=r+'<small>'+cnt[i]+' left</small>'+(bt?'<span class="chip'+(bt.cop?' cop':'')+'">'+bt.amt+'</span>':'');b.disabled=cnt[i]==0;b.onclick=()=>bet(i);L.appendChild(b)});$('bank').textContent=bank;$('chipv').textContent=chip;$('left').textContent=deck.length;$('callBtn').disabled=deck.length!=3}
+function draw(){const L=$('layout');L.innerHTML='';R.forEach((r,i)=>{const b=document.createElement('button');b.className='spot';const bt=bets[i];b.innerHTML=r+'<small>'+cnt[i]+' left</small>'+(bt?'<span class="chip'+(bt.cop?' cop':'')+'">'+bt.amt+'</span>':'');b.disabled=cnt[i]==0;b.onclick=()=>bet(i);L.appendChild(b)});$('bank').textContent=bank;$('chipv').textContent=chip;$('left').textContent=deck.length;$('callBtn').disabled=deck.length!=3;try{localStorage.setItem('faroBank',bank)}catch(e){}if(bank<5&&!Object.keys(bets).length){bank=500;msg('Busted! House stakes you 500 play chips.')}}
 function bet(i){if(bank<chip){msg('Not enough bankroll.');return}const b=bets[i]||{amt:0,cop};if(b.amt&&b.cop!=cop){msg('Clear that bet first to switch copper.');return}b.amt+=chip;b.cop=cop;bets[i]=b;bank-=chip;sfx.chip();draw()}
 function msg(t){$('msg').textContent=t}function log(t){const d=document.createElement('div');d.textContent=t;$('hist').prepend(d)}
 function deal(){if(deck.length<=3){msg(deck.length==3?'Call the turn or Deal to finish the shoe.':'');if(deck.length<=1)return finish();if(deck.length==3)return turnEnd()}turnEnd()}
