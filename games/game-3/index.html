@@ -16,6 +16,7 @@ button{min-height:48px;min-width:48px;font:inherit;font-size:18px;border-radius:
 #pay{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;padding:16px;z-index:8;overflow:auto}#pay[hidden]{display:none}#pay>div{background:#3a2412;border:3px solid #c8962e;border-radius:12px;padding:16px;max-width:360px;width:100%}#ptb div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #5a3a1e}#auto.on{background:#2e7d32}
 input[type=range]{width:110px}
 #big{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:7;font-size:clamp(34px,12vw,56px);color:#f6c453;text-shadow:3px 3px #000;animation:pop 2.2s ease-out forwards}@keyframes pop{0%{transform:scale(.3);opacity:0}20%{transform:scale(1.15);opacity:1}80%{opacity:1}100%{transform:scale(1);opacity:0}}.coin{position:fixed;top:-40px;font-size:28px;pointer-events:none;z-index:7;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}@media(prefers-reduced-motion:reduce){#big,.coin{animation-duration:.01s}}
+#tr{position:fixed;inset:0;background:rgba(20,10,0,.92);z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);color:#f6c453;text-align:center}#tr .cars{display:flex;gap:8px;width:100%;max-width:420px}#tr button.car{flex:1;min-height:96px;font-size:40px;border-radius:10px;border:3px solid #8a5a2b;background:#3b2412;color:#fff}#tr button.car:disabled{opacity:.8}
 </style></head><body>
 <div id="gate"><div><h2>18+ only</h2><p>Play money only. No real money is wagered or won.</p><button id="ok">I am 18+, enter</button></div></div>
 <h1>Wild West Slots</h1>
@@ -25,7 +26,7 @@ input[type=range]{width:110px}
 <button id="mute" aria-label="Mute">🔊</button><input id="vol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volume">
 <button id="mus" aria-label="Music on/off">♫</button><button id="auto" aria-label="Auto-spin">AUTO</button><button id="pt" aria-label="Paytable">PAY</button>
 <button id="spin">SPIN</button></div>
-<div id="pay" hidden><div><h2>Paytable (per line bet)</h2><div id="ptb"></div><p>3+ 🪙 = Gold Strike free spins (8/12/20, x2). 🤠 Wild substitutes.</p><button id="pc">Close</button></div></div>
+<div id="tr" hidden><h2>TRAIN ROBBERY!</h2><p>Pick a car to rob</p><div class="cars"><button class="car">🚃</button><button class="car">🚃</button><button class="car">🚃</button></div><p id="trm"></p></div><div id="pay" hidden><div><h2>Paytable (per line bet)</h2><div id="ptb"></div><p>3+ 🪙 = Gold Strike free spins (8/12/20, x2). ⭐ Sheriff on reels 1, 3 and 5 = Train Robbery pick bonus (5x-50x bet). 🤠 Wild substitutes.</p><button id="pc">Close</button></div></div>
 <script src="engine.js"></script>
 <script>
 const IC={TEN:'10',JACK:'J',QUEEN:'Q',KING:'K',ACE:'A',BOOTS:'👢',REVOLVER:'🔫',HORSE:'🐎',SHERIFF:'⭐',WILD:'🤠',NUGGET:'🪙'};
@@ -49,6 +50,7 @@ $('spin').onclick=()=>{au();if(busy)return;const bet=BETS[bi]*20;if(cr<bet){cr=1
  function fin(){const r=play(BETS[bi]);const hl=new Set();r.hits.forEach(h=>LINES[h.line].slice(0,h.count).forEach((y,x)=>hl.add(x+','+y)));draw(r.grid,hl);sfx.stop();
   cr+=r.total;$('wn').textContent=r.total;upd();
   $('msg').textContent=r.freeSpins?`GOLD STRIKE! ${r.freeSpins} free spins x2 → ${r.total}`:r.total>=bet*10?`BIG WIN ${r.total}!`:r.total?`Win ${r.total}`:'';
+  if(r.grid[0].includes('SHERIFF')&&r.grid[2].includes('SHERIFF')&&r.grid[4].includes('SHERIFF')){train(bet);return}
   if(r.total>=bet*10||r.freeSpins){sfx.big();bigFx(r.freeSpins?'GOLD STRIKE!':'BIG WIN!')}else if(r.total)sfx.win();busy=false}};
 $('ptb').innerHTML=Object.entries(PAY).reverse().map(([k,v])=>`<div><span>${IC[k]} ${k}</span><span>x3 ${v[2]} · x4 ${v[3]} · x5 ${v[4]}</span></div>`).join('');
 $('pt').onclick=()=>{au();sfx.ui();$('pay').hidden=false};$('pc').onclick=()=>{sfx.ui();$('pay').hidden=true};
@@ -61,6 +63,10 @@ function music(on){mu=on;$('mus').style.opacity=on?1:.45;clearInterval(mt);if(on
 $('mus').onclick=()=>{au();sfx.ui();music(!mu)};
 function bigFx(t){const b=document.createElement('div');b.id='big';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300);
 for(let i=0;i<18;i++){const c=document.createElement('div');c.className='coin';c.textContent='\u{1FA99}';c.style.left=Math.random()*95+'vw';c.style.animationDuration=(1.2+Math.random()*1.3)+'s';c.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+function train(bet){const o=$('tr'),cs=[...o.querySelectorAll('.car')],P=[5,10,10,15,20,25,50];const pr=cs.map(()=>P[Math.floor(Math.random()*P.length)]*bet);
+o.hidden=false;$('trm').textContent='';sfx.big();cs.forEach((c,i)=>{c.disabled=false;c.textContent='\u{1F683}';c.onclick=()=>{au();cs.forEach((d,j)=>{d.disabled=true;d.textContent=j===i?'\u{1F4B0}':pr[j]});
+const w=pr[i];cr+=w;$('wn').textContent=+$('wn').textContent+w;upd();$('trm').textContent='You robbed '+w+' credits!';sfx.win();
+setTimeout(()=>{o.hidden=true;bigFx('TRAIN ROBBERY!');sfx.big();busy=false},1800)}})}
 document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume()});
 draw(spin());upd();
 </script></body></html>
