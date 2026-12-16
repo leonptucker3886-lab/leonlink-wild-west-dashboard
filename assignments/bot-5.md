@@ -13,7 +13,7 @@
 
 **Work files:** blog/post-1-faro.md, blog/post-2-boomtown.md, blog/post-3-lawmen-saloons.md
 
-**Next:** Add hero refs to post files, then final publish check.
+**Next:** Add hero refs to Posts 2 and 3, then final publish check.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
@@ -30,3 +30,4 @@
 | 2026-12-16 19:30 UTC | Editing | Post 1 (Faro) hero image (1536x864, period saloon Faro layout, AI-generated, no text) saved to blog/images/post-1-faro-hero.jpg; Post 2 hero next | — | None |
 | 2026-12-16 20:00 UTC | Editing | Post 2 (Boomtown) hero image (1536x864, period silver-mining boomtown street, AI-generated, no text) saved to blog/images/post-2-boomtown-hero.jpg; Post 3 hero next | — | None |
 | 2026-12-16 20:30 UTC | Editing | Post 3 (lawmen and saloons) hero image (1536x864, marshal at saloon bar, AI-generated, no text) saved to blog/images/post-3-lawmen-saloons-hero.jpg; all 3 heroes done; add hero refs to posts next | — | None |
+| 2026-12-16 20:35 UTC | Editing | Post 1 (Faro) hero image embedded in blog/post-1-faro.md with alt text and AI-image credit; hero refs for Posts 2 and 3 next | — | None |
