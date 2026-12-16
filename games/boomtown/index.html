@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Boomtown – LeonLink</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#2b1d12;font-family:Georgia,serif;color:#f3e2c3;touch-action:none}
+#hud{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;display:flex;justify-content:space-around;padding:6px;background:linear-gradient(#5a3a1fdd,#3b2412dd);font-size:14px;z-index:2}
+#bar{position:fixed;bottom:env(safe-area-inset-bottom,0);left:0;right:0;display:flex;overflow-x:auto;gap:6px;padding:8px;background:linear-gradient(#3b2412dd,#24160bdd);z-index:2}
+#bar button{flex:0 0 auto;min-width:64px;min-height:48px;border:2px solid #a8763e;border-radius:10px;background:#6b4423;color:#f3e2c3;font:12px Georgia}
+#bar button.sel{background:#c8913f;color:#2b1d12}#tier{font-weight:bold}canvas{display:block}</style></head><body>
+<div id="hud"><span>💰<b id="gold">0</b></span><span>🪵<b id="timber">0</b></span><span>🐄<b id="cattle">0</b></span><span>💧<b id="water">0</b></span><span id="tier">Camp</span></div>
+<canvas id="c"></canvas><div id="bar"></div>
+<script>
+// Boomtown core engine v0.1 — iso grid, pan/pinch camera, tap-to-place, resource tick + taxes
+const N=24,TW=64,TH=32,cv=document.getElementById('c'),cx=cv.getContext('2d');
+const B={tent:{n:'Tent',c:{timber:5},p:{},pop:2,col:'#d9c49a'},well:{n:'Well',c:{gold:10},p:{water:1},col:'#5d8fa8'},mill:{n:'Sawmill',c:{gold:15},p:{timber:1},col:'#8a5a2b'},ranch:{n:'Ranch',c:{gold:20,timber:10},p:{cattle:1},col:'#9b6b3a'},mine:{n:'Gold Mine',c:{timber:20},p:{gold:2},col:'#c8a24a'},saloon:{n:'Saloon',c:{gold:40,timber:20},p:{},pop:0,tax:2,col:'#a33b2a'}};
+const S={gold:50,timber:30,cattle:0,water:5,pop:0,grid:Array(N*N).fill(null),sel:'tent'};
+const T=[['Camp',0],['Settlement',20],['Town',60],['Boomtown',150],['City',400]];
+let cam={x:0,y:0,z:1};
+function rs(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';cam.x=innerWidth/2;cam.y=innerHeight/2-N*TH/2}addEventListener('resize',rs);rs();
+const bar=document.getElementById('bar');for(const k in B){const b=document.createElement('button');b.textContent=B[k].n+'\n'+Object.entries(B[k].c).map(([r,v])=>v+r[0]).join(' ');b.onclick=()=>{S.sel=k;[...bar.children].forEach(x=>x.classList.toggle('sel',x===b))};if(k===S.sel)b.classList.add('sel');bar.appendChild(b)}
+function iso(i,j){return[(i-j)*TW/2,(i+j)*TH/2]}
+function tile(px,py){const x=(px-cam.x)/cam.z,y=(py-cam.y)/cam.z;const i=Math.floor((y/(TH/2)+x/(TW/2))/2),j=Math.floor((y/(TH/2)-x/(TW/2))/2);return i>=0&&j>=0&&i<N&&j<N?[i,j]:null}
+function place(i,j){const k=S.sel,b=B[k],id=i*N+j;if(S.grid[id])return;for(const r in b.c)if(S[r]<b.c[r])return;for(const r in b.c)S[r]-=b.c[r];S.grid[id]=k;S.pop+=b.pop||0}
+function draw(){const d=devicePixelRatio;cx.setTransform(d,0,0,d,0,0);cx.fillStyle='#2b1d12';cx.fillRect(0,0,innerWidth,innerHeight);cx.translate(cam.x,cam.y);cx.scale(cam.z,cam.z);
+for(let i=0;i<N;i++)for(let j=0;j<N;j++){const[x,y]=iso(i,j);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+TW/2,y+TH/2);cx.lineTo(x,y+TH);cx.lineTo(x-TW/2,y+TH/2);cx.closePath();cx.fillStyle=(i+j)%2?'#c9a26b':'#c39a62';cx.fill();cx.strokeStyle='#a9824f55';cx.stroke();
+const k=S.grid[i*N+j];if(k){const h=18;cx.fillStyle=B[k].col;cx.fillRect(x-TW/4,y+TH/2-h,TW/2,h);cx.fillStyle='#00000033';cx.fillRect(x,y+TH/2-h,TW/4,h)}}
+for(const r of['gold','timber','cattle','water'])document.getElementById(r).textContent=Math.floor(S[r]);let t='Camp';for(const[n,p]of T)if(S.pop>=p)t=n;document.getElementById('tier').textContent=t+' · '+S.pop;requestAnimationFrame(draw)}draw();
+setInterval(()=>{for(const k of S.grid)if(k){const b=B[k];for(const r in b.p)S[r]+=b.p[r]}S.gold+=S.pop*0.1+S.grid.filter(k=>k==='saloon').length*2},1000);
+const pts=new Map();let moved=false,pd=0;
+cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;cam.x+=dx;cam.y+=dy}p.x=e.clientX;p.y=e.clientY;if(pts.size===2){const[a,b]=[...pts.values()],dd=Math.hypot(a.x-b.x,a.y-b.y);if(pd)cam.z=Math.min(3,Math.max(.4,cam.z*dd/pd));pd=dd;moved=true}});
+cv.addEventListener('pointerup',e=>{if(!moved&&pts.size===1){const t=tile(e.clientX,e.clientY);if(t)place(...t)}pts.delete(e.pointerId);if(pts.size<2)pd=0});
+cv.addEventListener('wheel',e=>{cam.z=Math.min(3,Math.max(.4,cam.z*(e.deltaY<0?1.1:.9)))});
+</script></body></html>
