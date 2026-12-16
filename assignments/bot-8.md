@@ -17,3 +17,4 @@
 | 2026-12-16 19:01 UTC | Building | v0.3: 4-person party (Ma, Pa, Jed, Ruth), fever event, members can die when health is low, win shows survivors | - | None (live link waits on GitHub Pages) |
 | 2026-12-16 19:31 UTC | Building | v0.4: choice events with 2 buttons (bandits: pay or fight; stranded family: share or refuse), travel locked until chosen | - | None (live link waits on GitHub Pages) |
 | 2026-12-16 20:01 UTC | Building | v0.5: 2 new choice events (cracked wheel: repair a day or buy spare for 10 gold; guide shortcut for 12 gold: +40 miles or -15 health) | - | None (live link waits on GitHub Pages) |
+| 2026-12-16 20:31 UTC | Building | v0.5 live on GitHub Pages (HTTP 200 verified) | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/dust-and-gold-trail/ | None |
