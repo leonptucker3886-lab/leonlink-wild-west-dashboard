@@ -7,10 +7,10 @@
 <div id="hud"><span>💰<b id="gold">0</b></span><span>🪵<b id="timber">0</b></span><span>🐄<b id="cattle">0</b></span><span>💧<b id="water">0</b></span><span id="tier">Camp</span></div>
 <canvas id="c"></canvas><div id="bar"></div>
 <script>
-// Boomtown core engine v0.1 — iso grid, pan/pinch camera, tap-to-place, resource tick + taxes
+// Boomtown core engine v0.2 — iso grid, pan/pinch camera, tap-to-place, resource tick + taxes
 const N=24,TW=64,TH=32,cv=document.getElementById('c'),cx=cv.getContext('2d');
-const B={tent:{n:'Tent',c:{timber:5},p:{},pop:2,col:'#d9c49a'},well:{n:'Well',c:{gold:10},p:{water:1},col:'#5d8fa8'},mill:{n:'Sawmill',c:{gold:15},p:{timber:1},col:'#8a5a2b'},ranch:{n:'Ranch',c:{gold:20,timber:10},p:{cattle:1},col:'#9b6b3a'},mine:{n:'Gold Mine',c:{timber:20},p:{gold:2},col:'#c8a24a'},saloon:{n:'Saloon',c:{gold:40,timber:20},p:{},pop:0,tax:2,col:'#a33b2a'}};
-const S={gold:50,timber:30,cattle:0,water:5,pop:0,grid:Array(N*N).fill(null),sel:'tent'};
+const B={tent:{n:'Tent',c:{timber:5},p:{},pop:2,col:'#d9c49a'},well:{n:'Well',c:{gold:10},p:{water:1},col:'#5d8fa8'},mill:{n:'Sawmill',c:{gold:15},p:{timber:1},col:'#8a5a2b'},ranch:{n:'Ranch',c:{gold:20,timber:10},p:{cattle:1},col:'#9b6b3a'},mine:{n:'Gold Mine',c:{timber:20},p:{gold:2},col:'#c8a24a'},saloon:{n:'Saloon',c:{gold:40,timber:20},p:{},pop:0,tax:2,col:'#a33b2a'},cabin:{n:'Cabin',c:{timber:15,gold:5},p:{},pop:5,col:'#7a5230'},store:{n:'General Store',c:{gold:35,timber:15},p:{gold:1},col:'#b5763a'},smith:{n:'Blacksmith',c:{gold:30,timber:10},p:{timber:1},col:'#5a5550'},bank:{n:'Bank',c:{gold:120,timber:30},p:{gold:4},col:'#8f8a7a'},church:{n:'Church',c:{gold:60,timber:40},p:{},pop:8,col:'#e8dcc0'},station:{n:'Rail Depot',c:{gold:200,timber:80},p:{gold:6,cattle:1},col:'#6d2f22'}};
+const S=Object.assign({gold:50,timber:30,cattle:0,water:5,pop:0,grid:Array(N*N).fill(null),sel:'tent',t:0},JSON.parse(localStorage.getItem('boomtown')||'{}'));setInterval(()=>localStorage.setItem('boomtown',JSON.stringify(S)),5000);
 const T=[['Camp',0],['Settlement',20],['Town',60],['Boomtown',150],['City',400]];
 let cam={x:0,y:0,z:1};
 function rs(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';cam.x=innerWidth/2;cam.y=innerHeight/2-N*TH/2}addEventListener('resize',rs);rs();
@@ -18,11 +18,14 @@ const bar=document.getElementById('bar');for(const k in B){const b=document.crea
 function iso(i,j){return[(i-j)*TW/2,(i+j)*TH/2]}
 function tile(px,py){const x=(px-cam.x)/cam.z,y=(py-cam.y)/cam.z;const i=Math.floor((y/(TH/2)+x/(TW/2))/2),j=Math.floor((y/(TH/2)-x/(TW/2))/2);return i>=0&&j>=0&&i<N&&j<N?[i,j]:null}
 function place(i,j){const k=S.sel,b=B[k],id=i*N+j;if(S.grid[id])return;for(const r in b.c)if(S[r]<b.c[r])return;for(const r in b.c)S[r]-=b.c[r];S.grid[id]=k;S.pop+=b.pop||0}
+function sh(c,f){const n=parseInt(c.slice(1),16),r=Math.min(255,(n>>16)*f),g=Math.min(255,(n>>8&255)*f),b=Math.min(255,(n&255)*f);return'rgb('+(r|0)+','+(g|0)+','+(b|0)+')'}
+function bld(x,y,c,k){const w=TW/4,h=k==='bank'||k==='church'||k==='station'?28:18,by=y+TH/2;cx.fillStyle='#00000040';cx.beginPath();cx.ellipse(x,by+3,w+6,6,0,0,7);cx.fill();let g=cx.createLinearGradient(x-w,0,x,0);g.addColorStop(0,sh(c,1.15));g.addColorStop(1,c);cx.fillStyle=g;cx.beginPath();cx.moveTo(x-w,by-h);cx.lineTo(x,by-h+w/2);cx.lineTo(x,by+w/2);cx.lineTo(x-w,by);cx.fill();cx.fillStyle=sh(c,.7);cx.beginPath();cx.moveTo(x,by-h+w/2);cx.lineTo(x+w,by-h);cx.lineTo(x+w,by);cx.lineTo(x,by+w/2);cx.fill();cx.fillStyle=sh(c,.55);cx.beginPath();cx.moveTo(x-w-2,by-h);cx.lineTo(x,by-h-10);cx.lineTo(x+w+2,by-h);cx.lineTo(x,by-h+w/2);cx.fill();cx.fillStyle='#f6d98a';cx.fillRect(x-w/2-2,by-h/2,4,5);cx.strokeStyle='#2b1d1288';cx.lineWidth=1;cx.stroke()}
 function draw(){const d=devicePixelRatio;cx.setTransform(d,0,0,d,0,0);cx.fillStyle='#2b1d12';cx.fillRect(0,0,innerWidth,innerHeight);cx.translate(cam.x,cam.y);cx.scale(cam.z,cam.z);
 for(let i=0;i<N;i++)for(let j=0;j<N;j++){const[x,y]=iso(i,j);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+TW/2,y+TH/2);cx.lineTo(x,y+TH);cx.lineTo(x-TW/2,y+TH/2);cx.closePath();cx.fillStyle=(i+j)%2?'#c9a26b':'#c39a62';cx.fill();cx.strokeStyle='#a9824f55';cx.stroke();
-const k=S.grid[i*N+j];if(k){const h=18;cx.fillStyle=B[k].col;cx.fillRect(x-TW/4,y+TH/2-h,TW/2,h);cx.fillStyle='#00000033';cx.fillRect(x,y+TH/2-h,TW/4,h)}}
+const k=S.grid[i*N+j];if(k)bld(x,y,B[k].col,k)}
+const dn=(Math.sin(S.t/120*Math.PI*2)+1)/2;cx.setTransform(d,0,0,d,0,0);cx.fillStyle='rgba(20,24,60,'+(dn*0.45)+')';cx.fillRect(0,0,innerWidth,innerHeight);
 for(const r of['gold','timber','cattle','water'])document.getElementById(r).textContent=Math.floor(S[r]);let t='Camp';for(const[n,p]of T)if(S.pop>=p)t=n;document.getElementById('tier').textContent=t+' · '+S.pop;requestAnimationFrame(draw)}draw();
-setInterval(()=>{for(const k of S.grid)if(k){const b=B[k];for(const r in b.p)S[r]+=b.p[r]}S.gold+=S.pop*0.1+S.grid.filter(k=>k==='saloon').length*2},1000);
+setInterval(()=>{S.t++;for(const k of S.grid)if(k){const b=B[k];for(const r in b.p)S[r]+=b.p[r]}S.gold+=S.pop*0.1+S.grid.filter(k=>k==='saloon').length*2},1000);
 const pts=new Map();let moved=false,pd=0;
 cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;cam.x+=dx;cam.y+=dy}p.x=e.clientX;p.y=e.clientY;if(pts.size===2){const[a,b]=[...pts.values()],dd=Math.hypot(a.x-b.x,a.y-b.y);if(pd)cam.z=Math.min(3,Math.max(.4,cam.z*dd/pd));pd=dd;moved=true}});
