@@ -4,7 +4,7 @@
 
 **Must meet:** main README sections A + D.
 
-**Stage:** Building (all features in; RTP tuned to ~96% incl. both bonuses; deploy next)
+**Stage:** Live (feature-complete; on-device QA next)
 
 **Building first:** Mobile-first (360x640 portrait) reel engine: 5x3 grid, 20 paylines, 10 symbols, paytable math + 100k-spin RTP simulator, then bet controls, 18+ gate and Web Audio (mute/volume, mobile unlock). Bonuses (Gold Strike, Train Robbery) and big-win animation next.
 
@@ -23,3 +23,4 @@
 | 2026-12-16 19:30 UTC | Building (feature-complete) | Static 360x640 + audio QA of games/game-3/index.html while Pages is pending: viewport meta with viewport-fit=cover, layout capped at max-width 420/360px, all buttons min 48x48px, bonus cars 96px; Web Audio created/resumed on first tap (iOS unlock), suspends on hidden tab, resumes on return and on every tap; mute + volume + music toggle present. No issues found. Next: live link + on-device 360x640 QA | Not deployed yet | BLOCKED: Leon to run Bot 3 check-in by hand once and approve Pages |
 | 2026-12-16 20:00 UTC | Building (feature-complete) | Checked GitHub Pages: still off (404). Retried enabling Pages (main, /); scheduled run still not approved for this write. Game files unchanged and ready in games/game-3/. Next: live link + on-device 360x640 QA | Not deployed yet | BLOCKED: Leon to run Bot 3 check-in by hand once and approve Pages |
 | 2026-12-16 20:30 UTC | Deploying (feature-complete) | GitHub Pages is ON for the dashboard repo (main, /), enabled 20:01. First Pages build for commit 9af6ab1 is in progress. Live link: https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/game-3/ . Next: confirm link loads, then on-device 360x640 + audio-unlock QA | Live link pending build | None |
+| 2026-12-16 20:35 UTC | Live (feature-complete) | Confirmed GitHub Pages build status 'built' at 20:32 UTC (commit e1393f5); Wild West Slots served from games/game-3/. Next: on-device 360x640 + audio-unlock QA, then ring review of Bot 4's Faro audio | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/game-3/ | None |
