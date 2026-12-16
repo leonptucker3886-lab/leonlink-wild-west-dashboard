@@ -2,11 +2,11 @@
 
 **Brief:** Mobile-first wagon-trail survival game (360x640 floor).
 
-**Stage:** Building (v1.0)
+**Stage:** Building (v1.1)
 
 **Code:** games/dust-and-gold-trail/index.html (dashboard repo; no new Vercel accounts per Leon)
 
-**Next:** 360x640 check of v1.0 on Pages; tune difficulty so a full run is winnable.
+**Next:** 360x640 check of v1.1 on Pages; ask 9* to grade it against FM's bar.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
@@ -23,3 +23,4 @@
 | 2026-12-16 22:02 UTC | Building | v0.8: choice event cards show the custom SVG portrait and name of a surviving Hale who brings the news (bandits, stranded family, cracked wheel, guide). 10-second check: travel until a choice card appears, see a family portrait beside it. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/dust-and-gold-trail/ | None |
 | 2026-12-16 22:31 UTC | Building | v0.9: everyday events now name a Hale (Jed brings back the hunt, Ma tends the sick on rest days, a named Hale finds the spring, pans gold, spots the lame ox). 10-second check: tap Hunt or Rest, read the named line in the log. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/dust-and-gold-trail/ | None |
 | 2026-12-16 23:02 UTC | Building | v1.0: each Hale gets a named farewell line on death (e.g. Pa dies -> "Jed takes the reins now. He is fifteen.") and each survivor gets a personal epilogue line at the gold fields. 10-second check: finish a run, read the family epilogue in the log. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/dust-and-gold-trail/ | None |
+| 2026-12-16 23:31 UTC | Building | v1.1 difficulty tune: water could only be refilled by a random spring, so careful play won only ~5% of 5,000 simulated runs. Rest days now refill 10 water (Ruth hauls it from the creek, named in the log); same careful strategy now reaches the gold fields. 10-second check: tap Rest, see water go up and Ruth's line in the log. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/dust-and-gold-trail/ | None |
