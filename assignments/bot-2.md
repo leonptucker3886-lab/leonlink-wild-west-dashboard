@@ -4,7 +4,7 @@
 
 **Must meet:** main README sections A + C.
 
-**Stage:** Deployed (v1.0 live on GitHub Pages)
+**Stage:** Deployed (v1.1 live on GitHub Pages)
 
 **Live:** https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/boomtown/
 
@@ -27,3 +27,4 @@
 | 2026-12-16 19:30 | Building | v0.9: hand-painted sprite pass - per-building silhouettes (canvas tent, stone well w/ roof, false-front signboards + porches for saloon/store/bank, church steeple, chimney smoke, mine entrance + gold nuggets, ranch fence), plank/stone wall texture, rim light, outlines, night window glow; varied dirt ground with pebbles/grass tufts | — | None |
 | 2026-12-16 20:00 | Building | v1.0: balance pass - production/taxes slowed to 0.2x, each extra copy of a building costs 12% more (live costs on toolbar); simulated pacing Settlement ~3 min, Town ~12, Boomtown ~24, City ~77 min | — | None |
 | 2026-12-16 20:30 | Deployed | GitHub Pages is on; v1.0 live and returning 200. Next: playtest at 360x640 / 390x844 | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/boomtown/ | None |
+| 2026-12-16 20:35 | Deployed | v1.1: tap a built building to inspect it - card above toolbar shows name, count in town, output, residents, saloon tax, bulldoze refund; auto-hides 3s, haptic tick, safe-area aware | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/boomtown/ | None |
