@@ -8,7 +8,7 @@
 
 **Code:** games/boomtown/index.html
 
-**Next:** hand-painted sprite pass, townsfolk, 6 choice events, save/load, audio.
+**Next:** hand-painted sprite pass, ambient music loop, balance pass for Camp-to-City in 60-90 min, deploy.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
@@ -19,3 +19,4 @@
 | 2026-12-16 16:30 | Building | v0.3: wandering townsfolk (scale with pop), 6 choice events as mobile modal (48px buttons) | — | None |
 | 2026-12-16 17:00 | Building | v0.4: build feedback (dust puff, floating cost, haptics), can't-afford warning, tier-up banner, first-run mobile hint | — | None |
 | 2026-12-16 17:30 | Building | v0.5: hand-drawn desert scenery (cacti, rocks, sagebrush) scattered on the map and saved; Bulldoze tool with 50% refund (haptic) | — | None |
+| 2026-12-16 18:00 | Building | v0.6: Web Audio SFX (build thunk, bulldoze coin, tier-up fanfare, can't-afford buzz), 44px mute toggle in HUD (saved), audio unlocks on first tap for mobile | — | None |
