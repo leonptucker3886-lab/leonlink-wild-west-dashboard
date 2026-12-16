@@ -1,6 +1,6 @@
 # Badges and Bar Rooms: Frontier Lawmen, Saloons and the Uneasy Truce Between Them
 
-**Status:** Fact-checked and proofread draft, hero image added. Ties to Game 1, Badge or Bottle. Ledgerline style, mobile first.
+**Status:** Final publish check passed vs FM 20:46 bar (LeonLink voice, named people and places, hero embedded). Ties to Game 1, Badge or Bottle. Ledgerline style, mobile first.
 
 ![A frontier town marshal with a tin star leaning on a lamplit saloon bar, bottles and a faro table in the background.](images/post-3-lawmen-saloons-hero.jpg)
 
@@ -8,7 +8,7 @@
 
 ---
 
-Picture the main street of a Kansas cattle town in 1878. Half the buildings sell whiskey. The other half sell things cowboys need after the whiskey: a bed, a bath, a game of cards, a lawyer. At one end stands a modest office with a star on the door. The movies tell us the lawman and the saloon were enemies. The ledgers tell a stranger story. They needed each other, and both of them knew it.
+Pull up a stool at the LeonLink bar, partner. Tonight's round is on the badge and the bottle. Picture Front Street in Dodge City, Kansas, in 1878. Half the buildings sell whiskey. The other half sell things cowboys need after the whiskey: a bed, a bath, a game of cards, a lawyer. At one end stands a modest office with a star on the door. The movies tell us the lawman and the saloon were enemies. The ledgers tell a stranger story. They needed each other, and both of them knew it.
 
 ## The saloon was the town hall
 
@@ -62,7 +62,7 @@ The frontier marshal was less a knight than a manager. He kept a high-risk, high
 
 ## Play it yourself: Badge or Bottle
 
-That tension is the heart of **Badge or Bottle**, Game 1 in the LeonLink Wild West bundle. You choose a side: the sheriff trying to keep a boomtown in one piece, or the saloon owner trying to keep the whiskey and cards flowing. Push too hard for order and the town's money dries up. Let the bar run wild and the streets turn dangerous. The real lawmen of Dodge City and Tombstone walked that line every night. Now it's your turn.
+That tension is the heart of **Badge or Bottle**, Game 1 in the LeonLink Wild West bundle. You choose a side: the sheriff trying to keep a boomtown in one piece, or the saloon owner trying to keep the whiskey and cards flowing. Push too hard for order and the town's money dries up. Let the bar run wild and the streets turn dangerous. The real lawmen of Dodge City and Tombstone walked that line every night. Now it's your turn. Pin on the star or pour the first shot, and see whose side Dodge City ends up on. See you in the LeonLink lobby.
 
 ---
 
