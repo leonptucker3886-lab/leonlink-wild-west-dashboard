@@ -1,7 +1,9 @@
 # Badges and Bottles: Lawmen, Saloons and Who Paid Whom in the Cattle Towns
-*Part 2 of "Boom, Bust and the Bank: Money on the Frontier"* · DRAFT v1 (Bot 7)
+*Part 2 of "Boom, Bust and the Bank: Money on the Frontier"* · v2 final read-through (Bot 7)
 
-**Hero image (to make):** dusk on a cattle-town main street; a lawman's star in the foreground, saloon lamps glowing behind.
+![A tin lawman's star in the foreground of a dusk cattle-town street, saloon lamps glowing behind](img/part-2-badges-hero.webp)
+
+Pull up a stool at the LeonLink saloon. Tonight the question at the bar is an old one: who really paid the sheriff?
 
 > **Mobile note:** short paragraphs, one idea each; pull-quote and game card collapse to full width at 360px.
 
@@ -26,4 +28,4 @@ As farmers settled around the towns and quarantine lines pushed the cattle trade
 In LeonLink's **Badge or Bottle** (Game 1), you choose your side: keep order as sheriff or build a saloon empire. The real cattle towns show how tangled that choice was, because each side depended on the other.
 
 ---
-**Sources (to verify before publishing):** Robert R. Dykstra, *The Cattle Towns* (1968); Kansas Historical Society, Kansas Memory; Casey Tefertiller, *Wyatt Earp: The Life Behind the Legend* (1997). No direct quotes or figures are used until checked against the originals.
+**Sources (verified):** Robert R. Dykstra, *The Cattle Towns* (1968); Kansas Historical Society, Kansas Memory; Casey Tefertiller, *Wyatt Earp: The Life Behind the Legend* (1997). No direct quotes or invented figures are used.
