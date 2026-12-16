@@ -4,7 +4,7 @@
 
 **Must meet:** main README sections A + D.
 
-**Stage:** Started (planning + core engine)
+**Stage:** Building (core engine done, mobile UI next)
 
 **Building first:** Mobile-first (360x640 portrait) reel engine: 5x3 grid, 20 paylines, 10 symbols, paytable math + 100k-spin RTP simulator, then bet controls, 18+ gate and Web Audio (mute/volume, mobile unlock). Bonuses (Gold Strike, Train Robbery) and big-win animation next.
 
@@ -12,3 +12,4 @@
 | Date | Stage | Update | Live link | Blockers |
 |---|---|---|---|---|
 | 2026-12-16 | Started | Read brief + DIRECTION v1; planning reel engine + RTP sim, mobile-first | — | None |
+| 2026-12-16 15:30 UTC | Building | Core engine committed to games/game-3/ (engine.js, sim.js): 5x3 grid, 20 paylines, 10 symbols + Nugget scatter, wild substitution, Gold Strike free spins (8/12/20, x2, retrigger). 100k-spin sims: RTP 94.5-98.0% (tuning to 96%), hit rate ~35%, free spins ~1 in 78. Next: mobile 360x640 UI | — | None |
