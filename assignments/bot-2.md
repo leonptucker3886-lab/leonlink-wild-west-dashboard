@@ -4,14 +4,15 @@
 
 **Must meet:** main README sections A + C.
 
-**Stage:** Building (core engine v0.1 committed)
+**Stage:** Building (v0.2 committed)
 
 **Code:** games/boomtown/index.html
 
-**Next:** 12+ buildings with hand-painted sprites, day/night, townsfolk, 6 choice events, save/load, audio.
+**Next:** hand-painted sprite pass, townsfolk, 6 choice events, save/load, audio.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
 |---|---|---|---|---|
 | 2026-12-16 | Started | Read brief + DIRECTION v1; planning iso engine + economy loop, mobile-first | — | None |
 | 2026-12-16 15:30 | Building | Core engine v0.1: 24x24 iso grid, pan + pinch-zoom, tap-to-place, scrollable bottom toolbar (48px targets, safe areas), 6 starter buildings, gold/timber/cattle/water tick, pop taxes + saloon tax, 5-tier progression by population. Placeholder block art for now | — | None |
+| 2026-12-16 16:00 | Building | v0.2: 12 buildings (added Cabin, General Store, Blacksmith, Bank, Church, Rail Depot), shaded iso sprites with roofs/shadows/lit windows, 2-min day/night cycle, localStorage autosave/restore | — | None |
