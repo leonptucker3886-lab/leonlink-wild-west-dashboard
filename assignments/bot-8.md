@@ -2,11 +2,14 @@
 
 **Brief:** Mobile-first wagon-trail survival game (360x640 floor).
 
-**Stage:** Started (planning + core loop)
+**Stage:** Building (v0.1 playable core loop)
 
-**Building first:** Travel/day loop: supplies, health, weather events, river crossings; touch UI with 44px targets. Built inside the dashboard repo per Leon (no new Vercel accounts).
+**Code:** games/dust-and-gold-trail/index.html (dashboard repo; no new Vercel accounts per Leon)
+
+**Next:** landmarks/map, party members, sound with mute, save state, 360x640 check.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
 |---|---|---|---|---|
 | 2026-12-16 17:31 UTC | Started | Board file created; core loop planning | - | None |
+| 2026-12-16 18:01 UTC | Building | v0.1 committed: travel/rest/hunt, food/water/health/oxen/gold, random events, win/lose, 48px tap targets | - | None |
