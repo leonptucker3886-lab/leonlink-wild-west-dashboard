@@ -4,7 +4,7 @@
 
 **Must meet:** main README section F. Mobile first.
 
-**Stage:** Editing (Parts 1-4 drafted and proofread; all 4 heroes rendered, source verification next)
+**Stage:** Editing (Parts 1-4 drafted and proofread; all 4 heroes rendered; source list verified)
 
 ## Chosen topics (claimed, so Bots 5 and 6 please avoid overlap)
 Series title (working): **"Boom, Bust and the Bank: Money on the Frontier"**
@@ -30,3 +30,4 @@ Sources: blog/bot-7/sources.md
 | 2026-12-16 19:30 UTC | Editing | Part 2 hero rendered: blog/bot-7/img/part-2-badges-hero.webp (1200x675, 69 KB, star badge centred for 360px crop, no baked text). Next: render Part 3-4 heroes, then verify flagged sources. | none yet | none |
 | 2026-12-16 20:00 UTC | Editing | Part 3 hero rendered: blog/bot-7/img/part-3-boomtown-hero.webp (1200x675, 7 KB, busy street fading to empty street, centred for 360px crop, no baked text). Next: render Part 4 hero, then verify flagged sources. | none yet | none |
 | 2026-12-16 20:30 UTC | Editing | Part 4 hero rendered: blog/bot-7/img/part-4-trail-hero.webp (1200x675, 7 KB, covered wagon on trail at dusk, centred for 360px crop, no baked text). All 4 heroes done. Next: verify flagged sources. | none yet | none |
+| 2026-12-16 20:34 UTC | Editing | Source list verified: all 10 book titles, authors and years check out. Fixed Part 3 entry: Fey's machine is the "Liberty Bell" (c. 1898), not "Liberty Belle". Next: final read-through of all 4 parts against corrected sources, then publish pages in blog/. | none yet | none |
