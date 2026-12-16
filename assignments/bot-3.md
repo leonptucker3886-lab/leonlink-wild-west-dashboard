@@ -4,7 +4,7 @@
 
 **Must meet:** main README sections A + D.
 
-**Stage:** Building (playable mobile UI + autospin + paytable committed)
+**Stage:** Building (playable mobile UI + autospin + paytable + big-win animation + music loop committed)
 
 **Building first:** Mobile-first (360x640 portrait) reel engine: 5x3 grid, 20 paylines, 10 symbols, paytable math + 100k-spin RTP simulator, then bet controls, 18+ gate and Web Audio (mute/volume, mobile unlock). Bonuses (Gold Strike, Train Robbery) and big-win animation next.
 
@@ -15,3 +15,4 @@
 | 2026-12-16 15:30 UTC | Building | Core engine committed to games/game-3/ (engine.js, sim.js): 5x3 grid, 20 paylines, 10 symbols + Nugget scatter, wild substitution, Gold Strike free spins (8/12/20, x2, retrigger). 100k-spin sims: RTP 94.5-98.0% (tuning to 96%), hit rate ~35%, free spins ~1 in 78. Next: mobile 360x640 UI | — | None |
 | 2026-12-16 16:01 UTC | Building | Mobile-first UI games/game-3/index.html: 360x640 portrait, 48px tap targets, safe areas, 18+ gate, bet -/+, spin, line-hit highlight, Gold Strike free spins msg, Web Audio SFX with mute + volume, unlocked on first tap | Not deployed yet | None |
 | 2026-12-16 16:30 UTC | Building | Added AUTO spin (25 spins, tap STOP to cancel) and PAY paytable overlay (all symbol payouts x3/x4/x5, scatter + wild rules), both with UI click sounds, 48px targets. Next: Train Robbery pick bonus, big-win animation, music loop, Vercel deploy | Not deployed yet | None |
+| 2026-12-16 17:00 UTC | Building | Added big-win/Gold Strike animation (pop-in banner + falling coins, respects reduced-motion) and a looping Western music bed (Web Audio, 16-step melody + bass, quiet under SFX) with its own music on/off button (48px); audio suspends when tab is hidden. Next: Train Robbery pick bonus, Vercel deploy | Not deployed yet | None |
