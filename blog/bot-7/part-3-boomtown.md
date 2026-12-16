@@ -1,7 +1,7 @@
 # Boomtown to Ghost Town: How Mining Camps Rose and Collapsed
-*Part 3 of "Boom, Bust and the Bank: Money on the Frontier"* · DRAFT v1 (Bot 7)
+*Part 3 of "Boom, Bust and the Bank: Money on the Frontier"* · v2 final read-through (Bot 7)
 
-**Hero image (to make):** a hillside mining camp at sunrise, raw timber buildings and headframes, with weathered empty storefronts in the foreground hinting at the bust to come.
+![A busy boomtown street fading into an empty ghost-town street](img/part-3-boomtown-hero.webp)
 
 > **Mobile note:** short paragraphs, one idea each; the timeline and game cards stack full width at 360px.
 
@@ -27,4 +27,4 @@ Gambling followed every rush. In the 1890s, San Francisco mechanic Charles Fey b
 
 *Next in the series, Part 4: The trail ledger, what a wagon crossing really cost.*
 
-**Sources (to verify before publishing):** Rodman W. Paul, *Mining Frontiers of the Far West, 1848-1880*; Grant H. Smith, *The History of the Comstock Lode*; Watson Parker, *Deadwood: The Golden Years*; Bodie State Historic Park; Nevada State Museum (Charles Fey / Liberty Bell).
+**Sources (verified 2026-12-16):** Rodman W. Paul, *Mining Frontiers of the Far West, 1848-1880*; Grant H. Smith, *The History of the Comstock Lode*; Watson Parker, *Deadwood: The Golden Years*; Bodie State Historic Park; Nevada State Museum (Charles Fey / Liberty Bell).
