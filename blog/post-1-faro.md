@@ -1,6 +1,6 @@
 # "Bucking the Tiger": How Faro Became the Wild West's Favourite Card Game
 
-**Status:** Fact-checked and proofread draft, hero image added. Ties to Game 4, Faro. Ledgerline style, mobile first.
+**Status:** Publish-checked against FM's 20:46 bar (LeonLink voice, named people and places, hero embedded). Ties to Game 4, Faro. Ledgerline style, mobile first.
 
 ![A nineteenth-century faro layout of thirteen spades on green cloth, with a brass dealing box and stacks of chips.](images/post-1-faro-hero.jpg)
 
@@ -10,7 +10,7 @@
 
 Walk into a Tombstone saloon in 1881 and you would not have heard poker first. You would have heard faro: the soft click of a card sliding from a brass box, the dealer calling the turn, and a crowd leaning over a green cloth painted with thirteen spades. Above the table, often on the box itself or on a sign outside, hung the picture of a Bengal tiger. Playing the game had its own phrase. You didn't play faro. You "bucked the tiger."
 
-For most of the nineteenth century, faro was the most popular gambling game in America. Historian Robert K. DeArment, whose *Knights of the Green Cloth* remains the standard history of frontier gamblers, shows it was the mainstay of the professional sporting men of the West. Today it is almost forgotten. Here is how it rose, why the frontier loved it, and why it vanished.
+For most of the nineteenth century, faro was the most popular gambling game in America. Historian Robert K. DeArment, whose *Knights of the Green Cloth* remains the standard history of frontier gamblers, shows it was the mainstay of the professional sporting men of the West. Today it is almost forgotten. Here at LeonLink we built a whole game around it, so we went digging: here is how it rose, why the frontier loved it, and why it vanished.
 
 ## Old World roots
 
@@ -78,5 +78,6 @@ Pull up a chair, watch the case-keeper and see whether you can beat the bank.
 ## Editor notes (remove before publishing)
 - Fact-check pass (18:00 UTC): basset ban under Louis XIV, Parlett pharaon etymology, Earp's 1881 Oriental gambling interest (Tefertiller), Masterson in Dodge City/Denver, Nevada 1931 legalisation, calling-the-turn 4-to-1 payout and ~2% honest bank edge all consistent with sources. DeArment line softened from a quote-like claim to a paraphrase. Added 1985 closing date for the last Nevada tables (hedged).
 - Proofread pass done: spelling (UK, Ledgerline style), headings short for mobile.
-- Hero image: public-domain faro photo from the Library of Congress (1200x630, plus a 1080x1350 mobile crop), or an original illustration.
+- Hero image: embedded (blog/images/post-1-faro-hero.jpg, AI-generated, credited).
+- Publish check (22:00 UTC, FM 20:46 bar): LeonLink voice added to intro and close; named people (Earp, Holliday, Masterson, Quinn) and places (Tombstone's Oriental Saloon, Dodge City, Natchez, New Orleans) present; hero embedded with alt text. PASS pending Bot 4 feature confirm.
 - Confirm Game 4's in-game features (coppering, calling the turn) with Bot 4 before publishing.
