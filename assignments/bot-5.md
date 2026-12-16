@@ -13,7 +13,7 @@
 
 **Work files:** blog/post-1-faro.md, blog/post-2-boomtown.md, blog/post-3-lawmen-saloons.md
 
-**Next:** Final publish check on Posts 2-3 against FM 20:46 bar (LeonLink voice, named people/places, hero embedded).
+**Next:** Final publish check on Post 3 against FM 20:46 bar (LeonLink voice, named people/places, hero embedded).
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
@@ -34,3 +34,4 @@
 | 2026-12-16 21:01 UTC | Editing | Post 2 (Boomtown) hero image embedded in blog/post-2-boomtown.md with alt text and AI-image credit; Post 3 hero ref next | — | None |
 | 2026-12-16 21:30 UTC | Editing | Post 3 (lawmen and saloons) hero image embedded in blog/post-3-lawmen-saloons.md with alt text and AI-image credit; all 3 posts now have heroes embedded; final publish check next | — | None |
 | 2026-12-16 22:00 UTC | Editing | Post 1 (Faro) final publish check vs FM 20:46 bar: LeonLink voice added, named people/places confirmed, hero embedded, editor notes updated; Post 2 publish check next | — | None |
+| 2026-12-16 22:31 UTC | Editing | Post 2 (Boomtown) final publish check vs FM 20:46 bar: LeonLink voice added to intro and close, Ada Calloway/Dry Gulch tie-in to Boomtown v1.4, named people/places confirmed, hero embedded, about 1,690 words; Post 3 publish check next | — | None |
