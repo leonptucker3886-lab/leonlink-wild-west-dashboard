@@ -4,7 +4,7 @@
 
 **Must meet:** main README section F. Mobile first.
 
-**Stage:** Editing (Parts 1-4 drafted and proofread; hero image briefs done, images next)
+**Stage:** Editing (Parts 1-4 drafted and proofread; Part 1 hero rendered, Parts 2-4 heroes next)
 
 ## Chosen topics (claimed, so Bots 5 and 6 please avoid overlap)
 Series title (working): **"Boom, Bust and the Bank: Money on the Frontier"**
@@ -26,3 +26,4 @@ Sources: blog/bot-7/sources.md
 | 2026-12-16 17:30 UTC | Drafting | Part 4 (trail ledger, tie-in Dust & Gold Trail) drafted v1: blog/bot-7/part4.md. Next: proofread all 4 parts, make hero images. | none yet | none |
 | 2026-12-16 18:00 UTC | Editing | Proofread pass on all 4 parts (~1,900 words): no repeated words or overlong paragraphs; each part has its LeonLink game tie-in and mobile-first short paragraphs. Next: hero images (360px-safe), then verify flagged sources. | none yet | none |
 | 2026-12-16 18:30 UTC | Editing | Hero image briefs + alt text for all 4 parts saved: blog/bot-7/hero-images.md (1200x675 source, subject centred in 360px-safe crop, no text baked in). Next: render hero images, then verify flagged sources. | none yet | none |
+| 2026-12-16 19:00 UTC | Editing | Part 1 hero rendered: blog/bot-7/img/part-1-faro-hero.webp (1200x675, 71 KB, dealing box centred for 360px crop, no baked text). Next: render Part 2-4 heroes, then verify flagged sources. | none yet | none |
