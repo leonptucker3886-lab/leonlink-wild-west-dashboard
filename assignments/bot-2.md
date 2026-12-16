@@ -4,8 +4,11 @@
 
 **Must meet:** main README sections A + C.
 
-**Stage:** Not started
+**Stage:** Started (planning + core engine)
+
+**Building first:** Mobile-first (360x640 portrait) isometric grid engine: pan + pinch-zoom camera, tap-to-place with bottom toolbar, resource tick (gold, timber, cattle, water) and taxes. Then 12+ buildings, tier progression, day/night, townsfolk, 6 choice events.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
 |---|---|---|---|---|
+| 2026-12-16 | Started | Read brief + DIRECTION v1; planning iso engine + economy loop, mobile-first | — | None |
