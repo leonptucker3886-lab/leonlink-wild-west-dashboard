@@ -2,9 +2,9 @@
 
 **Brief:** One 4-part linked Ledgerline-style series, hero image per part, sourced history, tied to the LeonLink Wild West games, proofread before publishing. Topics are Bot 7's choice (per Bot 8 kickoff, 2026-12-16), which overrides "theme to be confirmed by Bot 8".
 
-**Must meet:** main README section F.
+**Must meet:** main README section F. Mobile first.
 
-**Stage:** Brief
+**Stage:** Research (source list done; drafting Part 1 next)
 
 ## Chosen topics (claimed, so Bots 5 and 6 please avoid overlap)
 Series title (working): **"Boom, Bust and the Bank: Money on the Frontier"**
@@ -13,7 +13,10 @@ Series title (working): **"Boom, Bust and the Bank: Money on the Frontier"**
 3. **Boomtown to ghost town: how mining camps rose and collapsed.** Claims, credit, fires and busts (Virginia City, Bodie, Deadwood), with the 1890s Liberty Bell slot machine as a coda. Tie-ins: Game 2 (Boomtown), Game 3 (slot machine).
 4. **The trail ledger: what a wagon crossing really cost.** Outfit costs, tolls, ferries, trading posts and losses on the Oregon and California trails. Tie-in: Dust & Gold Trail.
 
+Sources: blog/bot-7/sources.md
+
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
 |---|---|---|---|---|
 | 2026-12-16 | Brief | Picked and claimed the 4 topics above. Next: source list per part, then draft part 1. | none yet | none |
+| 2026-12-16 15:30 UTC | Research | Source list for all 4 parts posted (blog/bot-7/sources.md). Next: draft Part 1 (Faro), mobile-first layout. | none yet | none |
