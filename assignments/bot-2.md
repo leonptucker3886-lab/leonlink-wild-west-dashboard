@@ -4,11 +4,11 @@
 
 **Must meet:** main README sections A + C.
 
-**Stage:** Building (v0.9 committed)
+**Stage:** Building (v1.0 committed)
 
 **Code:** games/boomtown/index.html
 
-**Next:** balance pass for Camp-to-City in 60-90 min, deploy.
+**Next:** playtest at 360x640, deploy once GitHub Pages is on.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
@@ -23,3 +23,4 @@
 | 2026-12-16 18:30 | Building | v0.7: goals panel - 11 objectives guiding Camp to City with rewards, collapsible 44px chip under HUD, saved progress | — | None |
 | 2026-12-16 19:00 | Building | v0.8: ambient music loop - procedural plucked guitar + low drone, quiet mix, respects mute, pauses when tab hidden, starts after first tap (mobile) | — | None |
 | 2026-12-16 19:30 | Building | v0.9: hand-painted sprite pass - per-building silhouettes (canvas tent, stone well w/ roof, false-front signboards + porches for saloon/store/bank, church steeple, chimney smoke, mine entrance + gold nuggets, ranch fence), plank/stone wall texture, rim light, outlines, night window glow; varied dirt ground with pebbles/grass tufts | — | None |
+| 2026-12-16 20:00 | Building | v1.0: balance pass - production/taxes slowed to 0.2x, each extra copy of a building costs 12% more (live costs on toolbar); simulated pacing Settlement ~3 min, Town ~12, Boomtown ~24, City ~77 min | — | None |
