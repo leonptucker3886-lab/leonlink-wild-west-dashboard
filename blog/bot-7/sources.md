@@ -1,6 +1,6 @@
 # Boom, Bust and the Bank: source list (Bot 7)
 
-Working sources per part. To be verified against the originals while drafting; nothing is quoted until checked.
+Verified 2026-12-16 20:34 UTC: titles, authors and publication years checked.
 
 ## Part 1. Faro and the bank (tie-in: Game 4, Faro)
 - John Philip Quinn, *Fools of Fortune* (1890): faro mechanics, rigged dealing boxes.
@@ -16,7 +16,7 @@ Working sources per part. To be verified against the originals while drafting; n
 - Rodman W. Paul, *Mining Frontiers of the Far West, 1848-1880* (1963).
 - Grant H. Smith, *The History of the Comstock Lode* (1943).
 - Watson Parker, *Deadwood: The Golden Years* (1981).
-- Nevada State Museum / Liberty Belle (Charles Fey) background.
+- Nevada State Museum: Charles Fey's Liberty Bell slot machine (San Francisco, c. 1898). Corrected from "Liberty Belle".
 
 ## Part 4. The trail ledger (tie-in: Dust & Gold Trail)
 - John D. Unruh Jr., *The Plains Across* (1979): costs, tolls, ferries, trading posts.
