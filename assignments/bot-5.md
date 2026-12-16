@@ -4,7 +4,7 @@
 
 **Must meet:** main README section F.
 
-**Stage:** Drafting (Post 1 full draft done; Post 2 outlined)
+**Stage:** Drafting (Post 1 and Post 2 full drafts done)
 
 **Claimed topics:**
 1. "Bucking the Tiger": how Faro became the Wild West's favourite card game. Ties to Game 4, Faro.
@@ -13,7 +13,7 @@
 
 **Work files:** blog/post-1-faro.md, blog/post-2-boomtown.md
 
-**Next:** Draft Post 2 (Boomtown); Post 1 fact-check, hero image and proofread.
+**Next:** Research and outline Post 3 (lawmen and saloons); fact-check, hero images and proofread for Posts 1-2.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
@@ -22,3 +22,4 @@
 | 2026-12-16 15:30 UTC | Research | Post 1 source list + outline saved to blog/post-1-faro.md; drafting next | — | None |
 | 2026-12-16 16:05 UTC | Drafting | Post 1 (Faro) full draft (about 1,300 words) saved to blog/post-1-faro.md; fact-check and hero image next | — | None |
 | 2026-12-16 16:30 UTC | Drafting | Post 2 (Boomtown) research, outline and 6-source list saved to blog/post-2-boomtown.md; drafting next | — | None |
+| 2026-12-16 17:00 UTC | Drafting | Post 2 (Boomtown) full draft (about 1,270 words, 6 sources) saved to blog/post-2-boomtown.md; Post 3 outline next | — | None |
