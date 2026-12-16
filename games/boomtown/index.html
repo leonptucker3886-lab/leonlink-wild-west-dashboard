@@ -99,4 +99,12 @@ var RATE=0.2;const BASE={};for(const k in B)BASE[k]=Object.assign({},B[k].c);
 function scaled(k){const n=S.grid.filter(x=>x===k).length,o={};for(const r in BASE[k])o[r]=Math.ceil(BASE[k][r]*Math.pow(1.12,n));return o}
 const _pl10=place;place=function(i,j){const k=S.sel;if(k!=='doze'&&BASE[k])B[k].c=scaled(k);_pl10(i,j);if(BASE[k])B[k].c=BASE[k]};
 setInterval(()=>{[...bar.children].forEach(b=>{const k=Object.keys(B).find(k=>b.textContent.startsWith(B[k].n)||b.dataset.k===k);if(!k||k==='doze'||!BASE[k])return;b.dataset.k=k;const c=scaled(k);b.textContent=B[k].n+'\n'+Object.entries(c).map(([r,v])=>v+r[0]).join(' ')})},1000);
-</script></body></html>
+</script><div id="insp" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:3;background:linear-gradient(#5a3a1ff2,#3b2412f2);border:2px solid #c8913f;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:0 4px 14px #0008;transition:opacity .25s"></div>
+<script>
+// v1.1: tap a built building to inspect it (name, output, residents, tax); auto-hides after 3s
+(function(){const el=document.getElementById('insp');let tm;const _pl11=place;const ic={gold:'\u{1F4B0}',timber:'\u{1FAB5}',cattle:'\u{1F404}',water:'\u{1F4A7}'};
+place=function(i,j){const k=S.grid[i*N+j];if(k&&k!=='doze'&&S.sel!=='doze'){const b=B[k],n=S.grid.filter(x=>x===k).length;const out=Object.entries(b.p||{}).map(([r,v])=>ic[r]+' +'+v).join('  ');
+el.innerHTML='<b style="font-size:16px;color:#f6d98a">'+b.n+'</b> <span style="opacity:.75">\u00d7'+n+' in town</span><br>'+(out?'Produces '+out+'<br>':'')+(b.pop?'Houses \u{1F9D1} '+b.pop+'<br>':'')+(b.tax?'Saloon tax \u{1F4B0} +'+b.tax+'<br>':'')+'<span style="opacity:.7">Bulldoze refunds 50%</span>';
+el.style.display='block';el.style.opacity=1;clearTimeout(tm);tm=setTimeout(()=>{el.style.opacity=0;setTimeout(()=>el.style.display='none',260)},3000);navigator.vibrate&&navigator.vibrate(8);return}_pl11(i,j)}})();
+</script>
+</body></html>
