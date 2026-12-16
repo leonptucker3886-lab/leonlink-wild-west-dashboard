@@ -5,9 +5,9 @@
 #bar button{flex:0 0 auto;min-width:64px;min-height:48px;border:2px solid #a8763e;border-radius:10px;background:#6b4423;color:#f3e2c3;font:12px Georgia}
 #bar button.sel{background:#c8913f;color:#2b1d12}#tier{font-weight:bold}canvas{display:block}</style></head><body>
 <div id="hud"><span>💰<b id="gold">0</b></span><span>🪵<b id="timber">0</b></span><span>🐄<b id="cattle">0</b></span><span>💧<b id="water">0</b></span><span id="tier">Camp</span></div>
-<canvas id="c"></canvas><div id="bar"></div>
+<canvas id="c"></canvas><div id="ev" style="display:none;position:fixed;left:8px;right:8px;top:30%;z-index:3;background:#3b2412f2;border:3px solid #c8913f;border-radius:14px;padding:14px;text-align:center"><p id="evt" style="font-size:16px"></p><button id="ea" style="min-height:48px;width:100%;margin:4px 0;border-radius:10px;background:#c8913f;border:0;font:15px Georgia"></button><button id="eb" style="min-height:48px;width:100%;border-radius:10px;background:#6b4423;color:#f3e2c3;border:0;font:15px Georgia"></button></div><div id="bar"></div>
 <script>
-// Boomtown core engine v0.2 — iso grid, pan/pinch camera, tap-to-place, resource tick + taxes
+// Boomtown core engine v0.3 — iso grid, pan/pinch camera, tap-to-place, resource tick + taxes
 const N=24,TW=64,TH=32,cv=document.getElementById('c'),cx=cv.getContext('2d');
 const B={tent:{n:'Tent',c:{timber:5},p:{},pop:2,col:'#d9c49a'},well:{n:'Well',c:{gold:10},p:{water:1},col:'#5d8fa8'},mill:{n:'Sawmill',c:{gold:15},p:{timber:1},col:'#8a5a2b'},ranch:{n:'Ranch',c:{gold:20,timber:10},p:{cattle:1},col:'#9b6b3a'},mine:{n:'Gold Mine',c:{timber:20},p:{gold:2},col:'#c8a24a'},saloon:{n:'Saloon',c:{gold:40,timber:20},p:{},pop:0,tax:2,col:'#a33b2a'},cabin:{n:'Cabin',c:{timber:15,gold:5},p:{},pop:5,col:'#7a5230'},store:{n:'General Store',c:{gold:35,timber:15},p:{gold:1},col:'#b5763a'},smith:{n:'Blacksmith',c:{gold:30,timber:10},p:{timber:1},col:'#5a5550'},bank:{n:'Bank',c:{gold:120,timber:30},p:{gold:4},col:'#8f8a7a'},church:{n:'Church',c:{gold:60,timber:40},p:{},pop:8,col:'#e8dcc0'},station:{n:'Rail Depot',c:{gold:200,timber:80},p:{gold:6,cattle:1},col:'#6d2f22'}};
 const S=Object.assign({gold:50,timber:30,cattle:0,water:5,pop:0,grid:Array(N*N).fill(null),sel:'tent',t:0},JSON.parse(localStorage.getItem('boomtown')||'{}'));setInterval(()=>localStorage.setItem('boomtown',JSON.stringify(S)),5000);
@@ -31,4 +31,16 @@ cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clien
 cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;cam.x+=dx;cam.y+=dy}p.x=e.clientX;p.y=e.clientY;if(pts.size===2){const[a,b]=[...pts.values()],dd=Math.hypot(a.x-b.x,a.y-b.y);if(pd)cam.z=Math.min(3,Math.max(.4,cam.z*dd/pd));pd=dd;moved=true}});
 cv.addEventListener('pointerup',e=>{if(!moved&&pts.size===1){const t=tile(e.clientX,e.clientY);if(t)place(...t)}pts.delete(e.pointerId);if(pts.size<2)pd=0});
 cv.addEventListener('wheel',e=>{cam.z=Math.min(3,Math.max(.4,cam.z*(e.deltaY<0?1.1:.9)))});
+
+// v0.3: wandering townsfolk + 6 choice events
+const F=[];function folk(){const n=Math.min(40,Math.floor(S.pop/2));while(F.length<n)F.push({i:Math.random()*N,j:Math.random()*N,di:(Math.random()-.5)*.02,dj:(Math.random()-.5)*.02,c:['#e0b080','#8a5a3a','#c07050'][F.length%3]});F.length=n}
+const _d=draw;
+function drawFolk(){const d=devicePixelRatio;cx.setTransform(d*cam.z,0,0,d*cam.z,cam.x*d,cam.y*d);for(const f of F){f.i+=f.di;f.j+=f.dj;if(f.i<0||f.i>N)f.di*=-1;if(f.j<0||f.j>N)f.dj*=-1;const[x,y]=iso(f.i,f.j);cx.fillStyle='#0004';cx.beginPath();cx.ellipse(x,y+TH/2+2,3,1.5,0,0,7);cx.fill();cx.fillStyle=f.c;cx.fillRect(x-1.5,y+TH/2-7,3,7);cx.fillStyle='#5a3a1f';cx.fillRect(x-3,y+TH/2-9,6,2)}requestAnimationFrame(drawFolk)}drawFolk();setInterval(folk,2000);
+const EV=[['A dusty prospector offers a map to a rich vein.','Buy it (-20 gold, +60 gold later)',()=>{S.gold-=20;setTimeout(()=>S.gold+=60,30000)},'Send him off',()=>{}],
+['Bandits spotted on the ridge!','Hire deputies (-30 gold)',()=>S.gold-=30,'Risk it',()=>{if(Math.random()<.5)S.gold*=.7}],
+['Drought dries the creek.','Dig deeper (-10 timber, +10 water)',()=>{S.timber-=10;S.water+=10},'Ration',()=>S.water*=.8],
+['A cattle drive passes through.','Buy steers (-25 gold, +8 cattle)',()=>{S.gold-=25;S.cattle+=8},'Charge a toll (+15 gold)',()=>S.gold+=15],
+['The railroad surveyor wants land.','Grant it (+50 gold)',()=>S.gold+=50,'Refuse (+3 settlers)',()=>S.pop+=3],
+['A preacher asks to hold a revival.','Welcome him (+5 settlers)',()=>S.pop+=5,'Saloon stays open (+20 gold)',()=>S.gold+=20]];
+function ev(){if(S.pop<5)return;const e=EV[Math.random()*EV.length|0],o=document.getElementById('ev');document.getElementById('evt').textContent=e[0];const a=document.getElementById('ea'),b=document.getElementById('eb');a.textContent=e[1];b.textContent=e[3];a.onclick=()=>{e[2]();o.style.display='none'};b.onclick=()=>{e[4]();o.style.display='none'};o.style.display='block'}setInterval(ev,180000);
 </script></body></html>
