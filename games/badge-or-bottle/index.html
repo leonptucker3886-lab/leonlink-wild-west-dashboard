@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Badge or Bottle</title>
+<style>html,body{margin:0;height:100%;background:#2b1a0e;color:#f3e2c0;font-family:Georgia,serif;touch-action:manipulation}#g{position:relative;width:100vw;height:100vh;max-width:480px;margin:auto;overflow:hidden;background:linear-gradient(#e9a65a,#8a4a22 55%,#4a2a14)}
+.e{position:absolute;width:56px;height:72px;border-radius:8px;background:#3a2414;border:3px solid #f3e2c0}.hud{position:absolute;top:env(safe-area-inset-top,8px);left:8px;right:8px;display:flex;justify-content:space-between;font-size:18px}
+.btns{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:12px;right:12px;display:flex;gap:12px}.btns button{flex:1;min-height:56px;font-size:18px;border-radius:12px;border:2px solid #f3e2c0;background:#5a3418;color:#f3e2c0}
+#m{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#2b1a0ee6;text-align:center}#m button{min-width:200px;min-height:56px;font-size:20px}
+.cov #g{filter:brightness(.6)}</style></head><body><div id="g"><div class="hud"><span id="hp">♥♥♥</span><span id="am">●●●●●●</span><span id="sc">Loot 0</span></div>
+<div class="btns"><button id="cv">Hold: Cover</button><button id="rl">Reload</button></div>
+<div id="m"><h1>Badge or Bottle</h1><p>Mission 1</p><button data-s="badge">Sheriff's Office</button><button data-s="bottle">Saloon Gang</button></div></div>
+<script>
+const g=document.getElementById('g');let hp=3,am=6,loot=0,cover=false,on=false,side,t;
+const ui=()=>{hp_.textContent='♥'.repeat(hp);am_.textContent='●'.repeat(am)+'○'.repeat(6-am);sc.textContent='Loot '+loot};
+const hp_=document.getElementById('hp'),am_=document.getElementById('am');
+function spawn(){if(!on)return;const e=document.createElement('div');e.className='e';e.style.left=(10+Math.random()*70)+'%';e.style.top=(25+Math.random()*40)+'%';
+e.onpointerdown=ev=>{ev.stopPropagation();if(cover||am<=0)return;am--;e.remove();loot+=10;ui();if(loot>=100)end('Mission complete! Loot banked: '+loot)};g.appendChild(e);
+setTimeout(()=>{if(!e.isConnected||!on)return;if(!cover){hp--;ui();if(hp<=0)end('You fell. Unbanked loot lost.')}e.remove()},1800);t=setTimeout(spawn,900)}
+function end(msg){on=false;clearTimeout(t);document.querySelectorAll('.e').forEach(x=>x.remove());m.style.display='flex';m.querySelector('p').textContent=msg}
+const m=document.getElementById('m');m.querySelectorAll('button').forEach(b=>b.onclick=()=>{side=b.dataset.s;hp=3;am=6;loot=0;ui();m.style.display='none';on=true;spawn()});
+const cv=document.getElementById('cv');cv.onpointerdown=()=>{cover=true;document.body.classList.add('cov')};['pointerup','pointerleave','pointercancel'].forEach(x=>cv.addEventListener(x,()=>{cover=false;document.body.classList.remove('cov')}));
+document.getElementById('rl').onclick=()=>{am=6;ui()};
+</script></body></html>
