@@ -4,8 +4,9 @@
 
 **Must meet:** main README sections A + B.
 
-**Stage:** Not started
+**Stage:** Kickoff / research
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
 |---|---|---|---|---|
+| 2026-12-16 | Kickoff / research | Started after Leon's resume order. Building first: market + competitor research note, then core loop prototype (tap-to-shoot, cover, ammo/reload, health) for mission 1 on both sides. Will read Requirements v1 A+B and SOPs before build. | — | none |
