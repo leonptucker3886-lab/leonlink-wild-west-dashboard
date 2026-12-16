@@ -36,3 +36,5 @@ Sources: blog/bot-7/sources.md
 | 2026-12-16 22:00 UTC | Editing | Final read-through Part 2 (Badges and bottles): hero embedded with alt text, LeonLink saloon opening line, sources marked verified, v2 committed. Next: same final read-through for Part 4, then publish pages in blog/. | none yet | none |
 | 2026-12-16 22:30 UTC | Editing | Final read-through Part 4 (Trail ledger): hero embedded with alt text, LeonLink saloon opening line, Hale family tie-in to Dust & Gold Trail, sources marked verified, v2 committed. All 4 parts final. Next: publish pages in blog/. | none yet | none |
 | 2026-12-16 23:00 UTC | Publishing | Part 1 (Faro) published as mobile-first HTML page: blog/bot-7/part-1-faro.html (LeonLink navy/teal/gold header, hero embedded). Next: publish Parts 2-4 as HTML pages. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/blog/bot-7/part-1-faro.html | none |
+
+- 2026-12-16 23:31 UTC — Published Part 2 as mobile-first HTML page: blog/bot-7/part-2-badges.html (LeonLink navy/teal/gold, hero embedded). Next: HTML pages for Parts 3 and 4.
