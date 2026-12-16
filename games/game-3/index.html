@@ -15,6 +15,7 @@ button{min-height:48px;min-width:48px;font:inherit;font-size:18px;border-radius:
 #gate div{background:#3a2412;border:3px solid #c8962e;border-radius:12px;padding:20px;max-width:340px;text-align:center}
 #pay{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;padding:16px;z-index:8;overflow:auto}#pay[hidden]{display:none}#pay>div{background:#3a2412;border:3px solid #c8962e;border-radius:12px;padding:16px;max-width:360px;width:100%}#ptb div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #5a3a1e}#auto.on{background:#2e7d32}
 input[type=range]{width:110px}
+#big{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:7;font-size:clamp(34px,12vw,56px);color:#f6c453;text-shadow:3px 3px #000;animation:pop 2.2s ease-out forwards}@keyframes pop{0%{transform:scale(.3);opacity:0}20%{transform:scale(1.15);opacity:1}80%{opacity:1}100%{transform:scale(1);opacity:0}}.coin{position:fixed;top:-40px;font-size:28px;pointer-events:none;z-index:7;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}@media(prefers-reduced-motion:reduce){#big,.coin{animation-duration:.01s}}
 </style></head><body>
 <div id="gate"><div><h2>18+ only</h2><p>Play money only. No real money is wagered or won.</p><button id="ok">I am 18+, enter</button></div></div>
 <h1>Wild West Slots</h1>
@@ -22,7 +23,7 @@ input[type=range]{width:110px}
 <div id="reels"></div><div id="msg"></div>
 <div id="ctl"><button id="bm" aria-label="Lower bet">−</button><button id="bt" disabled>Bet 20</button><button id="bp" aria-label="Raise bet">+</button>
 <button id="mute" aria-label="Mute">🔊</button><input id="vol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volume">
-<button id="auto" aria-label="Auto-spin">AUTO</button><button id="pt" aria-label="Paytable">PAY</button>
+<button id="mus" aria-label="Music on/off">♫</button><button id="auto" aria-label="Auto-spin">AUTO</button><button id="pt" aria-label="Paytable">PAY</button>
 <button id="spin">SPIN</button></div>
 <div id="pay" hidden><div><h2>Paytable (per line bet)</h2><div id="ptb"></div><p>3+ 🪙 = Gold Strike free spins (8/12/20, x2). 🤠 Wild substitutes.</p><button id="pc">Close</button></div></div>
 <script src="engine.js"></script>
@@ -39,7 +40,7 @@ function setV(){if(mg)mg.gain.value=muted?0:+$('vol').value*0.5}
 function tone(f,d,t='square',v=.3,w=0){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;const s=ac.currentTime+w;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(mg);o.start(s);o.stop(s+d)}
 const sfx={ui:()=>tone(660,.06,'triangle',.2),spin:()=>{for(let i=0;i<8;i++)tone(200+i*20,.05,'square',.08,i*.06)},stop:()=>tone(140,.08,'triangle',.25),
 win:()=>[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',.25,i*.1)),big:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.3,i*.12))};
-$('ok').onclick=()=>{au();sfx.ui();$('gate').remove()};
+$('ok').onclick=()=>{au();sfx.ui();$('gate').remove();music(true)};
 $('bm').onclick=()=>{au();bi=Math.max(0,bi-1);upd();sfx.ui()};$('bp').onclick=()=>{au();bi=Math.min(BETS.length-1,bi+1);upd();sfx.ui()};
 $('mute').onclick=()=>{au();muted=!muted;$('mute').textContent=muted?'🔇':'🔊';setV()};$('vol').oninput=()=>{au();setV()};
 function upd(){$('bt').textContent='Bet '+BETS[bi]*20;$('cr').textContent=cr}
@@ -48,10 +49,18 @@ $('spin').onclick=()=>{au();if(busy)return;const bet=BETS[bi]*20;if(cr<bet){cr=1
  function fin(){const r=play(BETS[bi]);const hl=new Set();r.hits.forEach(h=>LINES[h.line].slice(0,h.count).forEach((y,x)=>hl.add(x+','+y)));draw(r.grid,hl);sfx.stop();
   cr+=r.total;$('wn').textContent=r.total;upd();
   $('msg').textContent=r.freeSpins?`GOLD STRIKE! ${r.freeSpins} free spins x2 → ${r.total}`:r.total>=bet*10?`BIG WIN ${r.total}!`:r.total?`Win ${r.total}`:'';
-  if(r.total>=bet*10||r.freeSpins)sfx.big();else if(r.total)sfx.win();busy=false}};
+  if(r.total>=bet*10||r.freeSpins){sfx.big();bigFx(r.freeSpins?'GOLD STRIKE!':'BIG WIN!')}else if(r.total)sfx.win();busy=false}};
 $('ptb').innerHTML=Object.entries(PAY).reverse().map(([k,v])=>`<div><span>${IC[k]} ${k}</span><span>x3 ${v[2]} · x4 ${v[3]} · x5 ${v[4]}</span></div>`).join('');
 $('pt').onclick=()=>{au();sfx.ui();$('pay').hidden=false};$('pc').onclick=()=>{sfx.ui();$('pay').hidden=true};
 let auto=0;$('auto').onclick=()=>{au();sfx.ui();auto=auto?0:25;$('auto').classList.toggle('on',!!auto);$('auto').textContent=auto?'STOP':'AUTO';if(auto)$('spin').click()};
 setInterval(()=>{if(auto&&!busy){auto--;if(!auto){$('auto').classList.remove('on');$('auto').textContent='AUTO'}else $('spin').click()}},900);
+
+let mu=true,mt=null,mstep=0;const MEL=[392,0,440,392,330,0,294,330,392,0,523,494,440,0,392,0],BAS=[98,98,147,147,110,110,147,147];
+function mtick(){if(!ac||!mu)return;const n=MEL[mstep%16];if(n)tone(n,.22,'triangle',.06);if(mstep%2==0)tone(BAS[(mstep/2)%8],.3,'sine',.09);mstep++}
+function music(on){mu=on;$('mus').style.opacity=on?1:.45;clearInterval(mt);if(on)mt=setInterval(mtick,250)}
+$('mus').onclick=()=>{au();sfx.ui();music(!mu)};
+function bigFx(t){const b=document.createElement('div');b.id='big';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300);
+for(let i=0;i<18;i++){const c=document.createElement('div');c.className='coin';c.textContent='\u{1FA99}';c.style.left=Math.random()*95+'vw';c.style.animationDuration=(1.2+Math.random()*1.3)+'s';c.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume()});
 draw(spin());upd();
 </script></body></html>
