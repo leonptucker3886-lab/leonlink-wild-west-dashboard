@@ -42,7 +42,7 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){const[x,y]=iso(i,j);cx.beginPath();cx.m
 const k=S.grid[i*N+j];if(k)bld(x,y,B[k].col,k);else if(DC[i*N+j])deco(x,y,DC[i*N+j])}
 const dn=(Math.sin(S.t/120*Math.PI*2)+1)/2;cx.setTransform(d,0,0,d,0,0);cx.fillStyle='rgba(20,24,60,'+(dn*0.45)+')';cx.fillRect(0,0,innerWidth,innerHeight);
 for(const r of['gold','timber','cattle','water'])document.getElementById(r).textContent=Math.floor(S[r]);let t='Camp';for(const[n,p]of T)if(S.pop>=p)t=n;document.getElementById('tier').textContent=t+' · '+S.pop;requestAnimationFrame(draw)}draw();
-setInterval(()=>{S.t++;for(const k of S.grid)if(k){const b=B[k];for(const r in b.p)S[r]+=b.p[r]}S.gold+=S.pop*0.1+S.grid.filter(k=>k==='saloon').length*2},1000);
+setInterval(()=>{S.t++;for(const k of S.grid)if(k){const b=B[k];for(const r in b.p)S[r]+=b.p[r]*RATE}S.gold+=(S.pop*0.1+S.grid.filter(k=>k==='saloon').length*2)*RATE},1000);
 const pts=new Map();let moved=false,pd=0;
 cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;cam.x+=dx;cam.y+=dy}p.x=e.clientX;p.y=e.clientY;if(pts.size===2){const[a,b]=[...pts.values()],dd=Math.hypot(a.x-b.x,a.y-b.y);if(pd)cam.z=Math.min(3,Math.max(.4,cam.z*dd/pd));pd=dd;moved=true}});
@@ -93,4 +93,10 @@ setInterval(()=>{const g=GL[S.goal];if(g&&g[1]()){for(const r in g[2])S[r]+=g[2]
 // v0.8: ambient music loop (procedural plucked-guitar + low drone, quiet, respects mute, starts after first tap)
 {const P=[[110,165,220,262],[98,147,196,247],[87,131,175,220],[98,147,196,247]];let bar=0;function pl(f,t,v,d){const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}
 setInterval(()=>{if(MU||!AC||AC.state!=='running'||document.hidden)return;const c=P[bar++%4],t=AC.currentTime+.05;pl(c[0]/2,t,.035,3.6);[0,1,2,3,2,1].forEach((k,i)=>pl(c[k],t+i*.4,.025,1.2))},2400)}
+
+// v1.0: balance pass for Camp-to-City in ~60-90 min - production/taxes x0.2, each extra copy of a building costs 12% more (shown on toolbar)
+var RATE=0.2;const BASE={};for(const k in B)BASE[k]=Object.assign({},B[k].c);
+function scaled(k){const n=S.grid.filter(x=>x===k).length,o={};for(const r in BASE[k])o[r]=Math.ceil(BASE[k][r]*Math.pow(1.12,n));return o}
+const _pl10=place;place=function(i,j){const k=S.sel;if(k!=='doze'&&BASE[k])B[k].c=scaled(k);_pl10(i,j);if(BASE[k])B[k].c=BASE[k]};
+setInterval(()=>{[...bar.children].forEach(b=>{const k=Object.keys(B).find(k=>b.textContent.startsWith(B[k].n)||b.dataset.k===k);if(!k||k==='doze'||!BASE[k])return;b.dataset.k=k;const c=scaled(k);b.textContent=B[k].n+'\n'+Object.entries(c).map(([r,v])=>v+r[0]).join(' ')})},1000);
 </script></body></html>
