@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Wild West Slots | LeonLink</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#2b1a0e;color:#f3e2c0;font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom)}
+h1{font-size:22px;margin:10px 0 4px;color:#f6c453;text-shadow:2px 2px #000}
+#reels{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%;max-width:420px;background:#5a3a1e;border:4px solid #c8962e;border-radius:10px;padding:6px}
+.c{aspect-ratio:1;background:#f3e2c0;color:#2b1a0e;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,8vw,34px)}
+.c.hit{outline:3px solid #f6c453;background:#ffe9a8}
+#hud{display:flex;justify-content:space-between;width:100%;max-width:420px;margin:8px 0;font-size:16px}
+#ctl{display:flex;gap:8px;width:100%;max-width:420px;flex-wrap:wrap;justify-content:center}
+button{min-height:48px;min-width:48px;font:inherit;font-size:18px;border-radius:8px;border:2px solid #c8962e;background:#7a4a20;color:#fff}
+#spin{flex:1 1 100%;background:#b8321f;font-size:22px}
+#msg{min-height:26px;margin:6px;color:#f6c453}
+#gate{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+#gate div{background:#3a2412;border:3px solid #c8962e;border-radius:12px;padding:20px;max-width:340px;text-align:center}
+input[type=range]{width:110px}
+</style></head><body>
+<div id="gate"><div><h2>18+ only</h2><p>Play money only. No real money is wagered or won.</p><button id="ok">I am 18+, enter</button></div></div>
+<h1>Wild West Slots</h1>
+<div id="hud"><span>Credits: <b id="cr">1000</b></span><span>Win: <b id="wn">0</b></span></div>
+<div id="reels"></div><div id="msg"></div>
+<div id="ctl"><button id="bm" aria-label="Lower bet">−</button><button id="bt" disabled>Bet 20</button><button id="bp" aria-label="Raise bet">+</button>
+<button id="mute" aria-label="Mute">🔊</button><input id="vol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volume">
+<button id="spin">SPIN</button></div>
+<script src="engine.js"></script>
+<script>
+const IC={TEN:'10',JACK:'J',QUEEN:'Q',KING:'K',ACE:'A',BOOTS:'👢',REVOLVER:'🔫',HORSE:'🐎',SHERIFF:'⭐',WILD:'🤠',NUGGET:'🪙'};
+const BETS=[1,2,5,10],R=document.getElementById('reels');let bi=0,cr=1000,busy=false;
+for(let i=0;i<15;i++){const d=document.createElement('div');d.className='c';R.appendChild(d)}
+const cells=[...R.children],$=id=>document.getElementById(id);
+function draw(g,hl=new Set()){g.forEach((col,r)=>col.forEach((s,y)=>{const c=cells[y*5+r];c.textContent=IC[s];c.classList.toggle('hit',hl.has(r+','+y))}))}
+// Web Audio: created/resumed on first tap (mobile unlock), master gain for volume+mute
+let ac,mg,muted=false;
+function au(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.connect(ac.destination);setV()}if(ac.state!=='running')ac.resume()}
+function setV(){if(mg)mg.gain.value=muted?0:+$('vol').value*0.5}
+function tone(f,d,t='square',v=.3,w=0){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;const s=ac.currentTime+w;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(mg);o.start(s);o.stop(s+d)}
+const sfx={ui:()=>tone(660,.06,'triangle',.2),spin:()=>{for(let i=0;i<8;i++)tone(200+i*20,.05,'square',.08,i*.06)},stop:()=>tone(140,.08,'triangle',.25),
+win:()=>[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',.25,i*.1)),big:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.3,i*.12))};
+$('ok').onclick=()=>{au();sfx.ui();$('gate').remove()};
+$('bm').onclick=()=>{au();bi=Math.max(0,bi-1);upd();sfx.ui()};$('bp').onclick=()=>{au();bi=Math.min(BETS.length-1,bi+1);upd();sfx.ui()};
+$('mute').onclick=()=>{au();muted=!muted;$('mute').textContent=muted?'🔇':'🔊';setV()};$('vol').oninput=()=>{au();setV()};
+function upd(){$('bt').textContent='Bet '+BETS[bi]*20;$('cr').textContent=cr}
+$('spin').onclick=()=>{au();if(busy)return;const bet=BETS[bi]*20;if(cr<bet){cr=1000;$('msg').textContent='Refilled 1000 play credits';upd();return}
+ busy=true;cr-=bet;upd();sfx.spin();let k=0;const t=setInterval(()=>{draw(spin());if(++k>8){clearInterval(t);fin()}},60);
+ function fin(){const r=play(BETS[bi]);const hl=new Set();r.hits.forEach(h=>LINES[h.line].slice(0,h.count).forEach((y,x)=>hl.add(x+','+y)));draw(r.grid,hl);sfx.stop();
+  cr+=r.total;$('wn').textContent=r.total;upd();
+  $('msg').textContent=r.freeSpins?`GOLD STRIKE! ${r.freeSpins} free spins x2 → ${r.total}`:r.total>=bet*10?`BIG WIN ${r.total}!`:r.total?`Win ${r.total}`:'';
+  if(r.total>=bet*10||r.freeSpins)sfx.big();else if(r.total)sfx.win();busy=false}};
+draw(spin());upd();
+</script></body></html>
