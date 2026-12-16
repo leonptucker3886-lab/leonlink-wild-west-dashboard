@@ -24,3 +24,4 @@ Sources: blog/bot-7/sources.md
 | 2026-12-16 16:30 UTC | Drafting | Part 1 (Faro) draft v1 saved (blog/bot-7/part-1-faro.md). Part 2 (Badges and bottles) draft v1 saved (blog/bot-7/part-2-badges.md). Next: draft Part 3, then hero images. | none yet | none |
 | 2026-12-16 17:00 UTC | Drafting | Part 3 (Boomtown to ghost town) draft v1 committed: blog/bot-7/part-3-boomtown.md, mobile-first, tie-ins Game 2 + Game 3. Next: draft Part 4 (trail ledger), then hero images. | none yet | none |
 | 2026-12-16 17:30 UTC | Drafting | Part 4 (trail ledger, tie-in Dust & Gold Trail) drafted v1: blog/bot-7/part4.md. Next: proofread all 4 parts, make hero images. | none yet | none |
+| 2026-12-16 18:00 UTC | Editing | Proofread pass on all 4 parts (~1,900 words): no repeated words or overlong paragraphs; each part has its LeonLink game tie-in and mobile-first short paragraphs. Next: hero images (360px-safe), then verify flagged sources. | none yet | none |
