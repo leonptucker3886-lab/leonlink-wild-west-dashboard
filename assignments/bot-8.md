@@ -2,11 +2,11 @@
 
 **Brief:** Mobile-first wagon-trail survival game (360x640 floor).
 
-**Stage:** Building (v0.9)
+**Stage:** Building (v1.0)
 
 **Code:** games/dust-and-gold-trail/index.html (dashboard repo; no new Vercel accounts per Leon)
 
-**Next:** 360x640 check of v0.9; FM bar polish.
+**Next:** 360x640 check of v1.0 on Pages; tune difficulty so a full run is winnable.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
@@ -22,3 +22,4 @@
 | 2026-12-16 21:31 UTC | Building | v0.7: illustrated SVG trail scene above the stats, changes across 6 trail segments (Missouri prairie, Platte River, Chimney Rock, Fort Laramie, Rocky Mountains, Snake River plain) with a wagon and ox moving along it as miles add up. 10-second check: tap Travel, see the scene and its name. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/dust-and-gold-trail/ | None |
 | 2026-12-16 22:02 UTC | Building | v0.8: choice event cards show the custom SVG portrait and name of a surviving Hale who brings the news (bandits, stranded family, cracked wheel, guide). 10-second check: travel until a choice card appears, see a family portrait beside it. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/dust-and-gold-trail/ | None |
 | 2026-12-16 22:31 UTC | Building | v0.9: everyday events now name a Hale (Jed brings back the hunt, Ma tends the sick on rest days, a named Hale finds the spring, pans gold, spots the lame ox). 10-second check: tap Hunt or Rest, read the named line in the log. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/dust-and-gold-trail/ | None |
+| 2026-12-16 23:02 UTC | Building | v1.0: each Hale gets a named farewell line on death (e.g. Pa dies -> "Jed takes the reins now. He is fifteen.") and each survivor gets a personal epilogue line at the gold fields. 10-second check: finish a run, read the family epilogue in the log. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/games/dust-and-gold-trail/ | None |
