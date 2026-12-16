@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Faro — LeonLink Wild West</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#3b2414"><meta name="mobile-web-app-capable" content="yes"><title>Faro — LeonLink Wild West</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#2b1a10 repeating-linear-gradient(90deg,#3a2414 0 18px,#2b1a10 18px 36px);color:#f5e6c8;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 main{max-width:520px;margin:0 auto;padding:8px}h1{font-size:1.4rem;margin:4px 0;text-align:center;color:#e8b94a}
@@ -44,6 +44,7 @@ $('howBtn').onclick=()=>$('how').style.display='flex';$('closeHow').onclick=()=>
 let AC=null,muted=false;function buzz(ms){try{if(navigator.vibrate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)navigator.vibrate(ms)}catch(e){}}
 function tone(f,d,v){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v||.15,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const sfx={chip:()=>tone(880,.08),card:()=>{tone(300,.05,.1);setTimeout(()=>tone(260,.05,.1),70)},win:()=>{tone(660,.12);setTimeout(()=>tone(990,.18),110)},lose:()=>tone(180,.2,.12)};
-$('muteBtn').onclick=()=>{muted=!muted;$('muteBtn').textContent='Sound: '+(muted?'off':'on')};
+try{muted=localStorage.getItem('faroMuted')==='1'}catch(e){}$('muteBtn').textContent='Sound: '+(muted?'off':'on');
+$('muteBtn').onclick=()=>{muted=!muted;try{localStorage.setItem('faroMuted',muted?'1':'0')}catch(e){}$('muteBtn').textContent='Sound: '+(muted?'off':'on')};
 $('ok').onclick=()=>{$('gate').style.display='none';$('how').style.display='flex'};shuffle();draw();
 </script></body></html>
