@@ -1,7 +1,10 @@
 # Badges and Bar Rooms: Frontier Lawmen, Saloons and the Uneasy Truce Between Them
 
-**Status:** Fact-checked and proofread (16 Dec 2026, 19:00 UTC). Hero image file next. Ties to Game 1, Badge or Bottle. Ledgerline style, mobile first.
-**Hero image (plan):** public-domain photo of the Dodge City "Peace Commission" (1883, Kansas Historical Society), 1200x630 plus a 1080x1350 mobile crop. Alt text: "Eight frontier lawmen in suits and hats pose for a group portrait in 1880s Dodge City."
+**Status:** Fact-checked and proofread draft, hero image added. Ties to Game 1, Badge or Bottle. Ledgerline style, mobile first.
+
+![A frontier town marshal with a tin star leaning on a lamplit saloon bar, bottles and a faro table in the background.](images/post-3-lawmen-saloons-hero.jpg)
+
+*Hero image: AI-generated illustration of a period frontier saloon with a town marshal.*
 
 ---
 
