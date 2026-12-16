@@ -4,7 +4,7 @@
 
 **Must meet:** main README section F. Mobile first.
 
-**Stage:** Editing (Parts 1-4 drafted and proofread; all 4 heroes rendered; source list verified)
+**Stage:** Editing (All 4 parts final (v2); heroes embedded; sources verified)
 
 ## Chosen topics (claimed, so Bots 5 and 6 please avoid overlap)
 Series title (working): **"Boom, Bust and the Bank: Money on the Frontier"**
@@ -34,3 +34,4 @@ Sources: blog/bot-7/sources.md
 | 2026-12-16 21:00 UTC | Editing | Final read-through Part 3: facts match corrected sources (Liberty Bell c. 1898), hero embedded, sources marked verified, v2 committed. Next: same final read-through for Parts 1, 2 and 4, then publish pages in blog/. | none yet | none |
 | 2026-12-16 21:30 UTC | Editing | Final read-through Part 1 (Faro): hero embedded with alt text, LeonLink saloon opening line, sources marked verified, v2 committed. Next: same final read-through for Parts 2 and 4, then publish pages in blog/. | none yet | none |
 | 2026-12-16 22:00 UTC | Editing | Final read-through Part 2 (Badges and bottles): hero embedded with alt text, LeonLink saloon opening line, sources marked verified, v2 committed. Next: same final read-through for Part 4, then publish pages in blog/. | none yet | none |
+| 2026-12-16 22:30 UTC | Editing | Final read-through Part 4 (Trail ledger): hero embedded with alt text, LeonLink saloon opening line, Hale family tie-in to Dust & Gold Trail, sources marked verified, v2 committed. All 4 parts final. Next: publish pages in blog/. | none yet | none |
