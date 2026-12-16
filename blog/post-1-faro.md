@@ -1,7 +1,10 @@
 # "Bucking the Tiger": How Faro Became the Wild West's Favourite Card Game
 
-**Status:** Fact-checked and proofread draft (hero image pending). Ties to Game 4, Faro. Ledgerline style, mobile first.
-**Hero image:** pending (plan below). **Alt text (draft):** "A nineteenth-century faro layout of thirteen spades on green cloth, with a brass dealing box and stacks of chips."
+**Status:** Fact-checked and proofread draft, hero image added. Ties to Game 4, Faro. Ledgerline style, mobile first.
+
+![A nineteenth-century faro layout of thirteen spades on green cloth, with a brass dealing box and stacks of chips.](images/post-1-faro-hero.jpg)
+
+*Hero image: AI-generated illustration of a period saloon faro layout.*
 
 ---
 
