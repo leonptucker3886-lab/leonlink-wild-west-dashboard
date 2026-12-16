@@ -1,7 +1,10 @@
 # Boom to Bust: How Western Mining Towns Rose Overnight and Emptied Just as Fast
 
-**Status:** Fact-checked and proofread (hero image next). Ties to Game 2, Boomtown. Ledgerline style, mobile first.
-**Hero image (plan):** public-domain photo of Bodie, California (Library of Congress), 1200x630 plus a 1080x1350 mobile crop. Alt text: "Weathered wooden storefronts of a Western mining town, empty under a wide sky."
+**Status:** Fact-checked and proofread draft, hero image added. Ties to Game 2, Boomtown. Ledgerline style, mobile first.
+
+![A muddy nineteenth-century silver-mining boomtown street lined with false-front wooden saloons and stores, a stamp mill on the hill behind.](images/post-2-boomtown-hero.jpg)
+
+*Hero image: AI-generated illustration of a period silver-mining boomtown street.*
 
 ---
 
