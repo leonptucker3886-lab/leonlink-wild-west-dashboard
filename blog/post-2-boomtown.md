@@ -1,25 +1,67 @@
 # Boom to Bust: How Western Mining Towns Rose Overnight and Emptied Just as Fast
 
-**Status:** Research + outline (draft next). Ties to Game 2, Boomtown. Ledgerline style, mobile first, target 1,200-1,800 words.
-**Hero image (plan):** public-domain photo of Bodie, California or Virginia City, Nevada (Library of Congress / National Archives), 1200x630 plus a 1080x1350 mobile crop. Alt text draft: "Weathered wooden storefronts of a Western mining town, empty under a wide sky."
+**Status:** First full draft (fact-check, hero image and proofread next). Ties to Game 2, Boomtown. Ledgerline style, mobile first.
+**Hero image (plan):** public-domain photo of Bodie, California (Library of Congress), 1200x630 plus a 1080x1350 mobile crop. Alt text: "Weathered wooden storefronts of a Western mining town, empty under a wide sky."
 
 ---
 
-## Angle
-Boomtowns followed one repeatable arc: strike, rush, instant city, peak, bust, ghost town. The post walks through that arc with real towns, and ends on why the same cycle makes a city builder fun to play (Game 2, Boomtown).
+Walk down Main Street in Bodie, California, today and the town looks like everyone stepped out for lunch in 1932 and never came back. Dishes sit on tables. A church stands with its pews in place. Around 1879, though, this high, wind-scoured valley east of the Sierra Nevada held somewhere between 5,000 and 10,000 people, depending on who was doing the counting, along with dozens of saloons and a reputation for violence so loud that a local legend claimed a killing a day. The legend was exaggerated. The speed of Bodie's rise and fall was not.
 
-## Outline
-1. **Hook (about 150 words):** Bodie in 1879: roughly 7,000-10,000 people, dozens of saloons, a reputation for a killing a day. Today a state historic park in "arrested decay".
-2. **The strike (about 200):** Comstock Lode, 1859; how one claim pulled tens of thousands into Nevada. Placer vs. hard-rock mining and why it mattered for how long a town lasted.
-3. **The instant city (about 250):** tents to timber in months. Saloons, assay offices, newspapers, boarding houses. Virginia City and the Territorial Enterprise (Mark Twain's time there).
-4. **Who got rich (about 200):** the Big Four of the Comstock (Mackay, Fair, Flood, O'Brien) vs. wage miners; merchants who "mined the miners".
-5. **Peak and fragility (about 200):** fires (Virginia City 1875), water, timber, freight costs, one-industry economies.
-6. **The bust (about 250):** ore playing out, falling silver prices after the 1873 demonetization, the Panic of 1893. Tombstone's flooded mines in the 1880s.
-7. **Ghost towns (about 150):** Bodie, Rhyolite, Garnet; what survived (cemeteries, brick banks).
-8. **Game tie-in (about 150):** how Boomtown turns the cycle into choices: build fast vs. build to last, diversify before the vein runs out.
-9. **Close (about 50).**
+Bodie wasn't unusual. Across the West in the second half of the 1800s, the same story played out again and again: a strike, a rush, an instant city, a peak, a bust and, often, a ghost town. Historians have traced the pattern from California to Colorado to Montana. Once you see it, you can't unsee it.
 
-## Sources (to verify while drafting)
+## The strike
+
+In 1859 prospectors working the slopes of Mount Davidson in what was then western Utah Territory, soon to be Nevada, found that the "blue stuff" clogging their gold diggings was silver ore of astonishing richness. That was the Comstock Lode. Within a few years tens of thousands of people had poured over the Sierra from California, and Nevada became a state in 1864, helped along by the wealth coming out of the ground.
+
+The type of deposit decided much of what came next. Placer gold, loose in stream gravels, could be worked by a man with a pan or a sluice box. It brought crowds fast and ran out fast. Hard-rock lodes like the Comstock needed shafts, timbering, hoisting works, stamp mills and serious capital. They took longer to get going, but they could keep a town alive for decades, as long as the ore held out and someone was willing to pay to dig deeper.
+
+## The instant city
+
+A mining camp usually started as tents and brush shelters. If the strike looked real, timber arrived within months, hauled in at painful cost, and a town went up almost overnight. The first businesses were predictable: saloons, general stores, assay offices that tested ore samples, boarding houses and livery stables. A newspaper followed surprisingly quickly, because a town with a paper looked permanent and attracted investors.
+
+Virginia City, the heart of the Comstock, became the model. By the 1870s it had brick buildings, an opera house, churches, schools and the *Territorial Enterprise*, one of the liveliest papers in the West. A young reporter named Samuel Clemens worked there in the early 1860s and first signed a piece "Mark Twain" while on its staff in 1863. In *Roughing It* (1872) he described a town where everyone seemed to be speculating in mining stock and nobody expected to be poor for long.
+
+Duane A. Smith, whose *Rocky Mountain Mining Camps* is still a standard history, argued that these places were urban from the start. Miners did not want to live like pioneers. They wanted hotels, oysters shipped in on ice and a theatre on Saturday night, and they were willing to pay for them.
+
+## Who got rich
+
+Very few miners did. The great fortunes of the Comstock went to men who controlled mines, mills and stock. The best-known were the "Bonanza Kings": John Mackay, James Fair, James Flood and William O'Brien. In 1873 their Consolidated Virginia mine hit the "Big Bonanza", one of the richest ore bodies ever found in the United States.
+
+For most men underground, mining was wage work, and dangerous wage work. Comstock miners did earn high wages for the era, around four dollars a day, partly thanks to strong unions. But they worked in heat that could pass 100°F deep in the shafts, and accidents were common. Eliot Lord's 1883 government report, *Comstock Mining and Miners*, recorded a steady toll of falls, cave-ins and fires.
+
+The surest money often went to those who "mined the miners": merchants, freighters, saloon keepers, landlords and lawyers. A shovel, a sack of flour or a bed cost several times what it did in San Francisco, and someone was always willing to pay.
+
+## Peak and fragility
+
+At their peak, boomtowns looked solid. They weren't. Almost everything depended on one industry, and almost everything had to be brought in from outside: timber for the mines, food, fuel and water. Fire was a constant threat in towns built of wood and lit by lamps. On October 26, 1875, the Great Fire swept through Virginia City and destroyed much of the town, including mills and hoisting works. The Comstock was rich enough to rebuild quickly. Poorer camps that burned often never came back.
+
+Geography could turn on a town as well. Deep mines filled with water. In Tombstone, Arizona, founded on a silver strike in 1877, the shafts hit the water table around 1881. Owners installed huge pumps, and when the main pumping works burned in 1886, much of the deepest ore was effectively lost.
+
+## The bust
+
+Every vein ends. When the rich ore played out, a town either found new deposits or started to shrink. The Comstock's output peaked in the late 1870s and fell sharply in the 1880s. Bodie's best years were over by the early 1880s.
+
+Markets made things worse. The Coinage Act of 1873 ended the free coinage of silver dollars, a decision silver-country Westerners called "the Crime of '73", and silver prices drifted downward for the rest of the century. Then the Panic of 1893 and the repeal of the Sherman Silver Purchase Act that same year knocked the floor out. Colorado silver towns emptied almost overnight.
+
+A bust happened in a predictable order. The big companies closed or cut wages. Miners left for the next strike. The merchants followed their customers. The newspaper folded. Buildings were dismantled and hauled away for lumber, or simply abandoned.
+
+## Ghost towns
+
+Some places held on as small towns or tourist stops. Virginia City survives today largely on its own history. Many others disappeared completely. Rhyolite, Nevada, boomed after a gold strike in 1904, put up a three-story bank, an opera house and a railroad depot, and was nearly empty by around 1911. The shell of the John S. Cook Bank still stands in the desert. Garnet, Montana, and dozens of camps like it left behind little more than cabins and cemeteries.
+
+Bodie lasted longer than most. Mining limped on into the 20th century, a fire in 1932 destroyed much of the business district, and the last residents drifted away. California made it a state historic park in 1962 and keeps it in what park staff call "arrested decay", preserved but not restored.
+
+## Why the cycle makes a great game
+
+That arc is exactly what Boomtown, LeonLink's Wild West city builder, puts in your hands. Every decision a real boomtown faced turns into a choice for the player. Do you throw up cheap timber buildings to grab the rush, or spend scarce money on brick that survives a fire? Do you pour everything into the mine while the vein is rich, or build up ranching, freight and trade before the ore runs out? The Bonanza Kings won by reading the cycle better than everyone else, and in Boomtown you win the same way: by building a town that's still standing after the bust.
+
+## The last word
+
+The mining boomtowns burned bright and fast. A few left fortunes, a few left cities and most left only a name on an old map. Their story still shapes how we picture the West: a place where a town could appear in a summer and vanish in a decade.
+
+---
+
+## Sources
 1. Duane A. Smith, *Rocky Mountain Mining Camps: The Urban Frontier* (Indiana University Press, 1967).
 2. Ronald M. James, *The Roar and the Silence: A History of Virginia City and the Comstock Lode* (University of Nevada Press, 1998).
 3. Rodman W. Paul, *Mining Frontiers of the Far West, 1848-1880* (Holt, Rinehart and Winston, 1963).
@@ -27,8 +69,8 @@ Boomtowns followed one repeatable arc: strike, rush, instant city, peak, bust, g
 5. California State Parks, Bodie State Historic Park official history page.
 6. Eliot Lord, *Comstock Mining and Miners* (US Geological Survey, 1883).
 
-## Fact-check list
-- Bodie peak population figure and "killing a day" legend (flag as legend).
-- Virginia City Great Fire date (October 1875).
-- Coinage Act of 1873 and its effect on silver.
-- Rhyolite boom (1905-1911) dates.
+## Fact-check list (open)
+- Bodie peak population range and the "killing a day" legend (presented as legend).
+- Comstock miner wages (~$4/day) and underground heat figure.
+- Tombstone water table (~1881) and pump works fire (1886).
+- Rhyolite dates (strike 1904, near-empty ~1911).
