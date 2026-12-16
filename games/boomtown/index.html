@@ -59,4 +59,13 @@ else{cx.fillStyle='#8b9a6a';for(let a=0;a<5;a++){cx.beginPath();cx.arc(x-4+a*2,b
 var DC=S.deco;if(!DC){DC=S.deco=Array(N*N).fill(0);for(let n=0;n<70;n++){const id=Math.random()*N*N|0;DC[id]=1+(Math.random()*3|0)}}
 B.doze={n:'Bulldoze',c:{},p:{},col:'#000'};{const b=document.createElement('button');b.textContent='\u26cf Bulldoze\n+50%';b.onclick=()=>{S.sel='doze';[...bar.children].forEach(x=>x.classList.toggle('sel',x===b))};bar.appendChild(b)}
 const _pl5=place;place=function(i,j){const id=i*N+j;if(S.sel==='doze'){const k=S.grid[id];if(k&&k!=='doze'){for(const r in B[k].c)S[r]+=Math.floor(B[k].c[r]/2);S.pop-=B[k].pop||0;S.grid[id]=null;navigator.vibrate&&navigator.vibrate(20)}else DC[id]=0;return}DC[id]=0;_pl5(i,j)};
+
+// v0.6: Web Audio SFX (build thunk, coin, tier fanfare, error buzz), mute toggle (44px, saved), mobile unlock on first tap
+let AC=null,MU=localStorage.getItem('bt_mute')==='1';function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume()}
+addEventListener('pointerdown',au,{passive:true});
+function tone(f,d,ty,v,sl){if(MU||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=ty||'triangle';o.frequency.setValueAtTime(f,t);if(sl)o.frequency.exponentialRampToValueAtTime(sl,t+d);g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
+const SFX={build:()=>{tone(140,.18,'square',.12,60);setTimeout(()=>tone(220,.08,'triangle',.08),60)},err:()=>tone(110,.25,'sawtooth',.08,90),coin:()=>{tone(1320,.08,'square',.05);setTimeout(()=>tone(1760,.12,'square',.05),70)},tier:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.3,'triangle',.12),i*130))};
+const _pl6=place;place=function(i,j){const id=i*N+j,had=S.grid[id];_pl6(i,j);if(S.sel==='doze'){if(had&&!S.grid[id])SFX.coin()}else if(!had&&S.grid[id])SFX.build();else if(!had)SFX.err()};
+{const m=document.createElement('button');m.setAttribute('aria-label','Toggle sound');m.style.cssText='min-width:44px;min-height:44px;margin:-6px 0;background:none;border:0;font-size:20px;color:#f3e2c3';const up=()=>m.textContent=MU?'\u{1F507}':'\u{1F50A}';up();m.onclick=()=>{MU=!MU;localStorage.setItem('bt_mute',MU?'1':'0');up();au();SFX.coin()};document.getElementById('hud').appendChild(m)}
+{let lt=null;setInterval(()=>{let t='Camp';for(const[n,p]of T)if(S.pop>=p)t=n;if(lt&&t!==lt)SFX.tier();lt=t},500)}
 </script></body></html>
