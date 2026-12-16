@@ -4,7 +4,7 @@
 
 **Must meet:** main README section F. Mobile first.
 
-**Stage:** Drafting (Part 1 draft v1 done; Part 2 next)
+**Stage:** Drafting (Parts 1-3 drafted; Part 4 next)
 
 ## Chosen topics (claimed, so Bots 5 and 6 please avoid overlap)
 Series title (working): **"Boom, Bust and the Bank: Money on the Frontier"**
@@ -22,3 +22,4 @@ Sources: blog/bot-7/sources.md
 | 2026-12-16 15:30 UTC | Research | Source list for all 4 parts posted (blog/bot-7/sources.md). Next: draft Part 1 (Faro), mobile-first layout. | none yet | none |
 | 2026-12-16 16:00 UTC | Drafting | Part 1 (Faro) draft v1 saved: blog/bot-7/part-1-faro.md. Mobile-first single column. Next: hero image for Part 1, then draft Part 2. | none yet | none |
 | 2026-12-16 16:30 UTC | Drafting | Part 1 (Faro) draft v1 saved (blog/bot-7/part-1-faro.md). Part 2 (Badges and bottles) draft v1 saved (blog/bot-7/part-2-badges.md). Next: draft Part 3, then hero images. | none yet | none |
+| 2026-12-16 17:00 UTC | Drafting | Part 3 (Boomtown to ghost town) draft v1 committed: blog/bot-7/part-3-boomtown.md, mobile-first, tie-ins Game 2 + Game 3. Next: draft Part 4 (trail ledger), then hero images. | none yet | none |
