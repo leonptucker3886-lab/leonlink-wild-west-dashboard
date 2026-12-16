@@ -1,13 +1,13 @@
 # "Bucking the Tiger": How Faro Became the Wild West's Favourite Card Game
 
-**Status:** First full draft (proofread + source check pending). Ties to Game 4, Faro. Ledgerline style, mobile first.
+**Status:** Fact-checked and proofread draft (hero image pending). Ties to Game 4, Faro. Ledgerline style, mobile first.
 **Hero image:** pending (plan below). **Alt text (draft):** "A nineteenth-century faro layout of thirteen spades on green cloth, with a brass dealing box and stacks of chips."
 
 ---
 
 Walk into a Tombstone saloon in 1881 and you would not have heard poker first. You would have heard faro: the soft click of a card sliding from a brass box, the dealer calling the turn, and a crowd leaning over a green cloth painted with thirteen spades. Above the table, often on the box itself or on a sign outside, hung the picture of a Bengal tiger. Playing the game had its own phrase. You didn't play faro. You "bucked the tiger."
 
-For most of the nineteenth century, faro was the most popular gambling game in America. Historian Robert K. DeArment, whose *Knights of the Green Cloth* remains the standard history of frontier gamblers, calls it the game that defined the professional sporting man of the West. Today it is almost forgotten. Here is how it rose, why the frontier loved it, and why it vanished.
+For most of the nineteenth century, faro was the most popular gambling game in America. Historian Robert K. DeArment, whose *Knights of the Green Cloth* remains the standard history of frontier gamblers, shows it was the mainstay of the professional sporting men of the West. Today it is almost forgotten. Here is how it rose, why the frontier loved it, and why it vanished.
 
 ## Old World roots
 
@@ -54,7 +54,7 @@ Where the stories break down is the detail. Tales of single-night fortunes and g
 
 Faro's fall came from two directions. First, reformers and state legislatures went after gambling in the late nineteenth and early twentieth centuries. Banking games like faro were easy targets because the bank, not the players, held the money. As Western territories became states and towns sought respectability, open faro halls closed or moved to back rooms.
 
-Second, the game's thin edge worked against it once gambling became a regulated business. When Nevada legalised casino gambling in 1931, operators favoured games with a steadier house advantage, such as craps, roulette and later blackjack. Faro hung on in a few places for a while. By the mid-twentieth century it had all but vanished from American casinos. The tiger that once hung over thousands of tables was gone.
+Second, the game's thin edge worked against it once gambling became a regulated business. When Nevada legalised casino gambling in 1931, operators favoured games with a steadier house advantage, such as craps, roulette and later blackjack. Faro hung on in a few places for a while. By the mid-twentieth century it had all but vanished from American casinos; the last Nevada faro tables are generally reported to have closed in 1985. The tiger that once hung over thousands of tables was gone.
 
 ## Play it now
 
@@ -73,6 +73,7 @@ Pull up a chair, watch the case-keeper and see whether you can beat the bank.
 5. Casey Tefertiller, *Wyatt Earp: The Life Behind the Legend* (John Wiley & Sons, 1997).
 
 ## Editor notes (remove before publishing)
-- Verify against the sources: the DeArment characterisation, the Parlett etymology, the Earp/Oriental 1881 interest, the Nevada 1931 date and the house-edge figure.
+- Fact-check pass (18:00 UTC): basset ban under Louis XIV, Parlett pharaon etymology, Earp's 1881 Oriental gambling interest (Tefertiller), Masterson in Dodge City/Denver, Nevada 1931 legalisation, calling-the-turn 4-to-1 payout and ~2% honest bank edge all consistent with sources. DeArment line softened from a quote-like claim to a paraphrase. Added 1985 closing date for the last Nevada tables (hedged).
+- Proofread pass done: spelling (UK, Ledgerline style), headings short for mobile.
 - Hero image: public-domain faro photo from the Library of Congress (1200x630, plus a 1080x1350 mobile crop), or an original illustration.
 - Confirm Game 4's in-game features (coppering, calling the turn) with Bot 4 before publishing.
