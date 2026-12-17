@@ -50,4 +50,5 @@ const sfx={chip:()=>tone(880,.08),card:()=>{tone(300,.05,.1);setTimeout(()=>tone
 try{muted=localStorage.getItem('faroMuted')==='1'}catch(e){}$('muteBtn').textContent='Sound: '+(muted?'off':'on');
 $('muteBtn').onclick=()=>{muted=!muted;try{localStorage.setItem('faroMuted',muted?'1':'0')}catch(e){}$('muteBtn').textContent='Sound: '+(muted?'off':'on')};
 $('ok').onclick=()=>{$('gate').style.display='none';$('how').style.display='flex'};shuffle();draw();
+document.addEventListener('visibilitychange',function(){try{if(!AC)return;if(document.hidden){if(AC.state=='running')AC.suspend()}else if(AC.state=='suspended'&&!muted)AC.resume()}catch(e){}});
 </script></body></html>
