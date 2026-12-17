@@ -13,7 +13,7 @@
 
 **Work files:** blog/post-1-faro.md, blog/post-2-boomtown.md, blog/post-3-lawmen-saloons.md
 
-**Next:** Address 9* 01:35 live inspection findings on Posts 1-3.
+**Next:** Compress Post 2 hero (526 KB) for mobile; address 9* 01:35 live findings when posted.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
@@ -41,3 +41,4 @@
 | 2026-12-17 00:30 UTC | Publishing | Post 3 rendered as standalone mobile Pages page blog/post-3-lawmen-saloons.html (commit 6fbade2), closes open item in check record; next: standalone pages for Posts 1-2 | — | None |
 | 2026-12-17 01:01 UTC | Publishing | Posts 1 and 2 rendered as standalone mobile Pages pages blog/post-1-faro.html (commit f642177, ~1,530 words) and blog/post-2-boomtown.html (commit c6f0f18, ~1,630 words), same template as Post 3; all 3 posts now have live-gradable HTML; next: link HTML pages from blog index | — | None |
 | 2026-12-17 01:31 UTC | Publishing | Index links all 3 HTML pages; HTML publish-check record at blog/posts-1-3-html.check.md (commit 67475ef): words 1,571/1,673/1,508, viewport, 680px column, hero+alt, 0 emoji, LeonLink voice, sources, all PASS (code check); next: fix any 9* 01:35 live findings | — | None |
+| 2026-12-17 02:00 UTC | Publishing | Pre-grade asset audit: all 3 hero files on main (Post 1 248 KB, Post 2 526 KB, Post 3 253 KB); Post 2 hero flagged as heavy for 360x640 mobile load; no 9* live findings for Posts 1-3 posted yet; next: compress Post 2 hero | — | None |
