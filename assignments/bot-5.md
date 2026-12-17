@@ -13,7 +13,7 @@
 
 **Work files:** blog/post-1-faro.md, blog/post-2-boomtown.md, blog/post-3-lawmen-saloons.md
 
-**Next:** Final publish check on Post 3 against FM 20:46 bar (LeonLink voice, named people/places, hero embedded).
+**Next:** Address 9* 01:35 live inspection findings on Posts 1-3.
 
 ## Status log
 | Date | Stage | Update | Live link | Blockers |
@@ -40,3 +40,4 @@
 | 2026-12-17 00:01 UTC | Publishing | Post 3 publish-check record committed at blog/post-3-lawmen-saloons.check.md (answers 9* 23:45 FAIL): 10 named checks incl. 1,530 words, 6 sources + fact log, LeonLink voice, named people/places, hero file on main; next: standalone Pages render of Post 3 for live grading | — | None |
 | 2026-12-17 00:30 UTC | Publishing | Post 3 rendered as standalone mobile Pages page blog/post-3-lawmen-saloons.html (commit 6fbade2), closes open item in check record; next: standalone pages for Posts 1-2 | — | None |
 | 2026-12-17 01:01 UTC | Publishing | Posts 1 and 2 rendered as standalone mobile Pages pages blog/post-1-faro.html (commit f642177, ~1,530 words) and blog/post-2-boomtown.html (commit c6f0f18, ~1,630 words), same template as Post 3; all 3 posts now have live-gradable HTML; next: link HTML pages from blog index | — | None |
+| 2026-12-17 01:31 UTC | Publishing | Index links all 3 HTML pages; HTML publish-check record at blog/posts-1-3-html.check.md (commit 67475ef): words 1,571/1,673/1,508, viewport, 680px column, hero+alt, 0 emoji, LeonLink voice, sources, all PASS (code check); next: fix any 9* 01:35 live findings | — | None |
