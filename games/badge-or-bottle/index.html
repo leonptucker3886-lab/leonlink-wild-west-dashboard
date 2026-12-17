@@ -13,19 +13,21 @@ const MIS=[{goal:150,gap:900,spd:1},{goal:250,gap:750,spd:.85},{goal:350,gap:650
 const RANK={badge:['Recruit','Deputy','Marshal','Sheriff','Legend'],bottle:['Drifter','Gunhand','Lieutenant','Boss','Kingpin']};
 const BOSS={badge:'Saloon Boss',bottle:'The Sheriff'};
 function boss(){let bh=8;const e=document.createElement('div');e.className='e boss';e.style.cssText='left:35%;top:18%;width:84px;height:100px;border-color:#ffd700';e.textContent=BOSS[side]+' 8';e.onpointerdown=ev=>{ev.stopPropagation();if(cover||am<=0)return;am--;ui();bh--;e.textContent=BOSS[side]+' '+bh;if(bh<=0){e.remove();loot+=200;ui();win()}};g.appendChild(e);(function shoot(){setTimeout(()=>{if(!e.isConnected||!on)return;if(!cover){hp--;ui();if(hp<=0){end('The '+BOSS[side]+' won. Unbanked loot lost.');return}}shoot()},2400)})()}
-var ui=()=>{hp_.textContent='♥'.repeat(hp);am_.textContent='●'.repeat(am)+'○'.repeat(cap-am);sc.textContent='Loot '+loot};
+var ui=()=>{hp_.textContent='♥'.repeat(hp);am_.textContent='●'.repeat(am)+'○'.repeat(cap-am);sc.textContent='Loot '+loot+' | Trust '+trust};
 const hp_=document.getElementById('hp'),am_=document.getElementById('am');
 // 4 enemy types: grunt, rifleman (fires sooner), brute (2 hits), sniper (small, fastest, more loot)
 const TYPES=[{k:'grunt',hp:1,fire:1800,loot:10,w:4},{k:'rifle',hp:1,fire:1300,loot:15,w:3},{k:'brute',hp:2,fire:2200,loot:25,w:2},{k:'sniper',hp:1,fire:1000,loot:30,w:1}];
 const NAMES={badge:{grunt:'Thug',rifle:'Rifler',brute:'Bruiser',sniper:'Sharpshooter'},bottle:{grunt:'Deputy',rifle:'Ranger',brute:'Lawman',sniper:'Marksman'}};
 function pick(){let r=Math.random()*10;for(const x of TYPES){if((r-=x.w)<0)return x}return TYPES[0]}
-function spawn(){if(!on)return;if(MIS[mi].boss&&!document.querySelector('[style*="ffd700"]')&&loot===0&&!spawn.b){spawn.b=1;boss()}const ty=pick();let eh=ty.hp;const e=document.createElement('div');e.className='e '+ty.k;e.textContent=NAMES[side][ty.k];e.style.left=(10+Math.random()*70)+'%';e.style.top=(25+Math.random()*40)+'%';
+function spawn(){if(!on)return;if(MIS[mi].boss&&!document.querySelector('[style*="ffd700"]')&&loot===0&&!spawn.b){spawn.b=1;boss()}if(Math.random()<.12){civ();t=setTimeout(spawn,MIS[mi].gap);return}const ty=pick();let eh=ty.hp;const e=document.createElement('div');e.className='e '+ty.k;e.textContent=NAMES[side][ty.k];e.style.left=(10+Math.random()*70)+'%';e.style.top=(25+Math.random()*40)+'%';
 e.onpointerdown=ev=>{ev.stopPropagation();if(cover||am<=0)return;am--;ui();if(--eh>0){e.style.opacity=.6;return}e.remove();loot+=ty.loot;ui();if(loot>=MIS[mi].goal)win()};g.appendChild(e);
 setTimeout(()=>{if(!e.isConnected||!on)return;if(!cover){hp--;ui();if(hp<=0)end('You fell. Unbanked loot lost.')}e.remove()},ty.fire*MIS[mi].spd);t=setTimeout(spawn,MIS[mi].gap)}
-function win(){bank+=loot;const n=mi+1;end('Mission '+n+' complete! Banked: '+bank+(n<MIS.length?' | Promoted to '+RANK[side][n]:' | Rival defeated! You are the '+RANK[side][4]));if(n<MIS.length){mi=n;nx.style.display='block';shop()}}
+// Townsfolk bystanders: shooting one costs 50 loot and a point of Red Mesa trust, saved per device
+let trust=3;function civ(){const e=document.createElement('div');e.className='e civ';e.style.cssText='left:'+(10+Math.random()*70)+'%;top:'+(25+Math.random()*40)+'%;border-color:#2bb3a3;background:#e8f4f2;color:#0b1f3a';e.textContent='Townsfolk';e.onpointerdown=ev=>{ev.stopPropagation();if(cover||am<=0)return;am--;e.remove();loot=Math.max(0,loot-50);trust=Math.max(0,trust-1);ui();save();msgEl.textContent='You hit a Red Mesa citizen. Town trust: '+trust+'/3'};g.appendChild(e);setTimeout(()=>e.remove(),1600)}
+function win(){bank+=loot;const n=mi+1;end('Mission '+n+' complete! Banked: '+bank+(n<MIS.length?' | Promoted to '+RANK[side][n]:' | Rival defeated! You are the '+RANK[side][4]+(trust>=3?'. Red Mesa cheers your name.':trust>0?'. Red Mesa remembers who got hurt.':'. Red Mesa bars its doors to you.')));if(n<MIS.length){mi=n;nx.style.display='block';shop()}}
 const msgEl=document.getElementById('msg');function end(msg){const msg_=msg;on=false;clearTimeout(t);document.querySelectorAll('.e').forEach(x=>x.remove());m.style.display='flex';msgEl.textContent=msg_;save()}
 const m=document.getElementById('m');const go=()=>{spawn.b=0;hp=mhp;am=cap;loot=0;ui();m.style.display='none';nx.style.display='none';up.style.display='none';on=true;spawn()};const nx=document.getElementById('nx');nx.onclick=go;
-m.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{spawn.b=0;side=b.dataset.s;mi=0;bank=0;cap=6;mhp=3;hp=3;am=6;up.style.display='none';loot=0;ui();m.style.display='none';on=true;spawn()});
+m.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{spawn.b=0;side=b.dataset.s;mi=0;trust=3;bank=0;cap=6;mhp=3;hp=3;am=6;up.style.display='none';loot=0;ui();m.style.display='none';on=true;spawn()});
 const cv=document.getElementById('cv');cv.onpointerdown=()=>{cover=true;document.body.classList.add('cov')};['pointerup','pointerleave','pointercancel'].forEach(x=>cv.addEventListener(x,()=>{cover=false;document.body.classList.remove('cov')}));
 const rl=document.getElementById('rl');rl.onpointerdown=ev=>{ev.preventDefault();am=cap;ui()};cv.addEventListener('pointerdown',()=>{if(am<cap){am=cap;ui()}});
 const up=document.getElementById('up'),u1=document.getElementById('u1'),u2=document.getElementById('u2');
@@ -33,7 +35,7 @@ const up=document.getElementById('up'),u1=document.getElementById('u1'),u2=docum
 function shop(){up.style.display='flex';u1.disabled=bank<100||cap>=10;u2.disabled=bank<150||mhp>=5;msgEl.textContent=msgEl.textContent.split(' | Bank:')[0]+' | Bank: '+bank;save()}
 u1.onclick=()=>{if(bank>=100&&cap<10){bank-=100;cap+=2;shop()}};u2.onclick=()=>{if(bank>=150&&mhp<5){bank-=150;mhp++;shop()}};
 // Persistent consequence: side, mission, bank and upgrades are saved per device and survive reloads
-function save(){if(side)localStorage.setItem('bob_save',JSON.stringify({side,mi,bank,cap,mhp}))}
-const ct=document.getElementById('ct');(function(){try{const d=JSON.parse(localStorage.getItem('bob_save')||'null');if(!d)return;ct.style.display='block';ct.textContent='Continue: '+RANK[d.side][d.mi]+' (Bank '+d.bank+')';ct.onclick=()=>{({side,mi,bank,cap,mhp}=d);go()}}catch(e){}})();
+function save(){if(side)localStorage.setItem('bob_save',JSON.stringify({side,mi,bank,cap,mhp,trust}))}
+const ct=document.getElementById('ct');(function(){try{const d=JSON.parse(localStorage.getItem('bob_save')||'null');if(!d)return;ct.style.display='block';ct.textContent='Continue: '+RANK[d.side][d.mi]+' (Bank '+d.bank+')';ct.onclick=()=>{({side,mi,bank,cap,mhp}=d);trust=d.trust??3;go()}}catch(e){}})();
 </script></body></html>
 
