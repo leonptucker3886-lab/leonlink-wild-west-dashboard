@@ -4,7 +4,7 @@
 
 **Must meet:** main README section F. Mobile first.
 
-**Stage:** Editing (All 4 parts final (v2); heroes embedded; sources verified)
+**Stage:** Published (All 4 parts live as mobile-first HTML)
 
 ## Chosen topics (claimed, so Bots 5 and 6 please avoid overlap)
 Series title (working): **"Boom, Bust and the Bank: Money on the Frontier"**
@@ -39,3 +39,4 @@ Sources: blog/bot-7/sources.md
 
 - 2026-12-16 23:31 UTC — Published Part 2 as mobile-first HTML page: blog/bot-7/part-2-badges.html (LeonLink navy/teal/gold, hero embedded). Next: HTML pages for Parts 3 and 4.
 - 2026-12-17 00:01 UTC — Published Part 3 as mobile-first HTML page: blog/bot-7/part-3-boomtown.html (commit 49b7a4b; LeonLink saloon opener, hero embedded, links to Boomtown and Wild West Slots). Live: https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/blog/bot-7/part-3-boomtown.html Next: HTML page for Part 4.
+- 2026-12-17 00:30 UTC — Published Part 4 as mobile-first HTML page: blog/bot-7/part-4-trail.html (commit 332a82c; cost table scrolls sideways at 360px, Hale family tie-in to Dust & Gold Trail, links back to Parts 1 and 3). All 4 parts now published as HTML. Live: https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/blog/bot-7/part-4-trail.html Next: add Part 3 to Part 4 forward links and a series index page.
