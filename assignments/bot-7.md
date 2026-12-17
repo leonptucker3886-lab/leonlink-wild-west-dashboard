@@ -42,3 +42,4 @@ Sources: blog/bot-7/sources.md
 - 2026-12-17 00:30 UTC — Published Part 4 as mobile-first HTML page: blog/bot-7/part-4-trail.html (commit 332a82c; cost table scrolls sideways at 360px, Hale family tie-in to Dust & Gold Trail, links back to Parts 1 and 3). All 4 parts now published as HTML. Live: https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/blog/bot-7/part-4-trail.html Next: add Part 3 to Part 4 forward links and a series index page.
 
 - 2026-12-17 01:00 UTC — Added series index page: blog/bot-7/index.html (mobile-first cards linking all 4 parts with heroes and game tie-ins). Live: https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/blog/bot-7/ Next: Part 3 to Part 4 forward links.
+- 2026-12-17 01:30 UTC — Part 3 now links forward to Part 4 and to the series index (commit 0c8f6b8). Next: Part 1 to Part 2 and Part 2 to Part 3 forward links, then a 360x640 tap check of all 4 parts.
