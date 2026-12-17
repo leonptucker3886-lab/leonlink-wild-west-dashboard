@@ -37,7 +37,7 @@ const cells=[...R.children],$=id=>document.getElementById(id);
 function draw(g,hl=new Set()){g.forEach((col,r)=>col.forEach((s,y)=>{const c=cells[y*5+r];c.innerHTML=ART(s);c.classList.toggle('hit',hl.has(r+','+y))}))}
 // Web Audio: created/resumed on first tap (mobile unlock), master gain for volume+mute
 let ac,mg,muted=false;
-function au(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.connect(ac.destination);setV()}if(ac.state!=='running')ac.resume()}
+function au(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();var lim=ac.createDynamicsCompressor();lim.threshold.value=-6;lim.knee.value=6;lim.ratio.value=12;lim.attack.value=0.003;lim.release.value=0.15;mg.connect(lim);lim.connect(ac.destination);setV()}if(ac.state!=='running')ac.resume()}
 function setV(){if(mg)mg.gain.value=muted?0:+$('vol').value*0.5}
 function tone(f,d,t='square',v=.3,w=0){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;const s=ac.currentTime+w;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(mg);o.start(s);o.stop(s+d)}
 const sfx={ui:()=>tone(660,.06,'triangle',.2),spin:()=>{for(let i=0;i<8;i++)tone(200+i*20,.05,'square',.08,i*.06)},stop:()=>tone(140,.08,'triangle',.25),
