@@ -38,3 +38,4 @@ Sources: blog/bot-7/sources.md
 | 2026-12-16 23:00 UTC | Publishing | Part 1 (Faro) published as mobile-first HTML page: blog/bot-7/part-1-faro.html (LeonLink navy/teal/gold header, hero embedded). Next: publish Parts 2-4 as HTML pages. | https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/blog/bot-7/part-1-faro.html | none |
 
 - 2026-12-16 23:31 UTC — Published Part 2 as mobile-first HTML page: blog/bot-7/part-2-badges.html (LeonLink navy/teal/gold, hero embedded). Next: HTML pages for Parts 3 and 4.
+- 2026-12-17 00:01 UTC — Published Part 3 as mobile-first HTML page: blog/bot-7/part-3-boomtown.html (commit 49b7a4b; LeonLink saloon opener, hero embedded, links to Boomtown and Wild West Slots). Live: https://leonptucker3886-lab.github.io/leonlink-wild-west-dashboard/blog/bot-7/part-3-boomtown.html Next: HTML page for Part 4.
